@@ -8,6 +8,9 @@ import BaseDialog, {DialogState} from "../BaseDialog";
 import "./form.css";
 import { formatDateTimeLocal, isOlderThanToday} from "../../utils/DateTime";
 import S3ImageUploader from "./S3ImageUploader";
+import FavoriteVenue, {FavoriteVenueType} from "../FavoriteVenue";
+import Modal from "../Modal";
+import FavoriteImage, {FavoriteImageType} from "../FavoriteImage";
 
 export default function CreateEditEventForm({
                                             userId,
@@ -41,6 +44,8 @@ export default function CreateEditEventForm({
         return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T00:00`;
     };
 
+    const [showFavoriteVenues, setShowFavoriteVenues] = useState(false);
+    const [showFavoriteImages, setShowFavoriteImages] = useState(false);
     const [form, setForm] = useState(buildForm(event));
     const [startDatetime, setStartDatetime] = useState(
         event?.start_datetime
@@ -181,8 +186,37 @@ export default function CreateEditEventForm({
         }
     };
 
+    const handleSelectImage = (image: FavoriteImageType) => {
+        setForm({
+            ...form,
+            image: image.url
+        });
+    }
+
+    const handleSelectVenue = (venue: FavoriteVenueType) => {
+        setForm({
+            ...form,
+            location_name: venue.name,
+            address: venue.address,
+            zip: venue.zip
+        });
+    }
+
     return (
         <div style={{marginBottom: 20, display: "flex", flexDirection: "column"}}>
+
+            { showFavoriteVenues && (
+                <Modal onClose={() => setShowFavoriteVenues(false)}>
+                    <FavoriteVenue onSelect={handleSelectVenue} onClose={() => setShowFavoriteVenues(false)} />
+                </Modal>
+                )
+            }
+            { showFavoriteImages && (
+                <Modal onClose={() => setShowFavoriteImages(false)}>
+                    <FavoriteImage onSelect={handleSelectImage} onClose={() => setShowFavoriteImages(false)}/>
+                </Modal>
+            )
+            }
             {dialog && (
                 <BaseDialog
                     type={dialog.type}
@@ -226,14 +260,18 @@ export default function CreateEditEventForm({
                 />
 
                 <label htmlFor="location_name">Location / Venue</label>
-                <input
-                    id="location_name"
-                    name="location_name"
-                    className="input"
-                    placeholder="e.g. Club Deluxe, San Jose Improv"
-                    onChange={handleChange}
-                    value={form.location_name}
-                />
+                <div style={{display: "flex", flexDirection: "row"}}>
+                    <input
+                        id="location_name"
+                        name="location_name"
+                        className="input"
+                        placeholder="e.g. Club Deluxe, San Jose Improv"
+                        onChange={handleChange}
+                        value={form.location_name}
+                    />
+                    <img alt={"Venues"} src={"/icons8-star-48.png"} onClick={() => setShowFavoriteVenues(true)} style={{margin: "6px 0px 0px 4px", width:"24px", height: "24px"}} />
+                </div>
+
 
                 <label htmlFor="start_datetime">Start Date / Time</label>
                 <input
@@ -307,7 +345,10 @@ export default function CreateEditEventForm({
                 />
 
                 <label htmlFor="phone">Cover Photo</label>
-                <S3ImageUploader currImage={form.image} onUploadSuccess={handleImageUploaded} />
+                <div style={{display: "flex", flexDirection: "row"}}>
+                    <S3ImageUploader currImage={form.image} onUploadSuccess={handleImageUploaded} />
+                    <img alt={"Cover Photo"} src={"/icons8-star-48.png"} onClick={() => setShowFavoriteImages(true)} style={{margin: "34px 0px 0px 4px", width:"24px", height: "24px"}} />
+                </div>
 
                 <label htmlFor="phone">Phone</label>
                 <input

@@ -31,7 +31,7 @@ export default function DashboardTabs() {
                 className="dashboard-tab"
             >
                 <img alt={"wtf"} style={{fontSize: "15px",width: "24px", height: "24px"}}
-                     src={"/icons8-tools-30.png"}/><br/>Settings
+                     src={"/icons8-star-48-black.png"}/><br/>Settings
             </NavLink>
         </div>
     );

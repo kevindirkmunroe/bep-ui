@@ -1,0 +1,26 @@
+.tr:hover {
+    background-color: lightyellow;
+}
+.table-container {
+    max-height: 300px; /* Required to trigger vertical scrolling */
+    overflow-y: auto;  /* Enables vertical scroll inside the wrapper */
+    border: 1px solid #ccc;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+thead th {
+    position: sticky;
+    top: 0;
+    background-color: #f4f4f4; /* Prevents scrolling rows from showing behind text */
+    z-index: 1;                /* Keeps header above body content */
+}

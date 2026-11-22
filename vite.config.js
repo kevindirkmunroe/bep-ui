@@ -14,6 +14,7 @@ export default defineConfig({
       "/mapCity": "http://localhost:4000",
       "/orders": "http://localhost:4000",
       "/payments": "http://localhost:4000",
+      "/pro": "http://localhost:4000",
       "/r": "http://localhost:4000",
       "/users": "http://localhost:4000",
     },

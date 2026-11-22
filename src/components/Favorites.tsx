@@ -4,6 +4,9 @@ import "./favorites.css";
 import ImageCarousel from "./ImageCarousel";
 import DashboardTabs from "./DashboardTabs";
 import {useParams} from "react-router-dom";
+import Modal from "./Modal";
+import S3ImageUploader from "./dashboard/S3ImageUploader";
+import {FavoriteImageUploader} from "./FavoriteImageUploader";
 
 export interface FavoriteVenue {
     name: string;
@@ -89,6 +92,7 @@ export default function Favorites() {
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
+    const [showImageUpload, setShowImageUpload] = useState(false);
 
     const { userId } = useParams<{ userId: string }>();
 
@@ -183,8 +187,20 @@ export default function Favorites() {
         "region"
     ];
 
+    const handleImageUpload = (newImage: FavoriteImage) => {
+        setShowImageUpload(false);
+        console.log(`Success: uploaded image: ${JSON.stringify(newImage)}`);
+        setImages(prev => [...prev, newImage])
+    }
+
     return (
         <div style={{ display: "flex", gap: "2px" }}>
+            {
+                showImageUpload && (
+                    <FavoriteImageUploader onImageUploaded={handleImageUpload} onClose={() => setShowImageUpload(false)}/>
+                )
+            }
+
             {/* LEFT: Carousel */}
             <div style={{ flex: "0 0 200px" }}>
                 <ImageCarousel />
@@ -207,7 +223,7 @@ export default function Favorites() {
                             alignContent: "left",
                             alignItems: "center"
                         }}>
-                            My Events /  <strong style={{fontSize: "34px"}}>Settings</strong>
+                            &nbsp;My Events /  <strong style={{fontSize: "34px"}}>Settings</strong>
                         </div>
                     </div>
                 </div>
@@ -216,9 +232,68 @@ export default function Favorites() {
                         <DashboardTabs/>
                         <div className="favorites">
                             <section>
-                                <div className="favorites-section-header">
-                                    <h4><img alt={"wtf"} style={{width: "20px", height: "20px", marginTop: "4px"}}
-                                             src={"/icons8-map-48.png"}/> Venues</h4>
+                                <div style={{display: "flex", flexDirection: "row"}}>
+                                    <div className="favorites-section-header">
+                                        <h4><img alt={"wtf"} style={{width: "20px", height: "20px", marginTop: "4px"}}
+                                                 src={"/icons8-map-48.png"}/> Venues</h4>
+                                    </div>
+                                    {venues.length === 0 ? (
+                                            <div style={{margin:"60px"}}>
+                                                <p>No favorite venues saved.</p>
+                                            </div>
+                                    ) : (
+                                    <div className="favorites-table-wrapper">
+                                        <table>
+                                            <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Address</th>
+                                                <th>ZIP</th>
+                                                <th>Region</th>
+                                                <th></th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            {venues.map((venue, index) => (
+                                                <tr key={index}>
+                                                    {venueFields.map(field => (
+                                                        <td key={field}>
+                                                            <input
+                                                                value={venue[field]}
+                                                                onChange={e =>
+                                                                    updateVenue(
+                                                                        index,
+                                                                        field,
+                                                                        e.target.value
+                                                                    )
+                                                                }
+                                                            />
+                                                        </td>
+                                                    ))}
+                                                    <td>
+                                                        <button
+                                                            type="button"
+                                                            className="btn btn-danger"
+                                                            onClick={() => {
+                                                                setVenues(prev =>
+                                                                    prev.filter(
+                                                                        (_, i) => i !== index
+                                                                    )
+                                                                );
+                                                                setMessage("");
+                                                            }}
+                                                        >
+                                                            Delete
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                            </tbody>
+                                        </table>
+                                    </div>)}
+                                </div>
+
+                                <div style={{display: "flex", margin: "8px", justifyContent: "flex-end"}}>
                                     <button
                                         className={"btn btn-secondary"}
                                         type="button"
@@ -229,73 +304,20 @@ export default function Favorites() {
                                         + Add Venue
                                     </button>
                                 </div>
-
-                                <div className="favorites-table-wrapper">
-                                    <table>
-                                        <thead>
-                                        <tr>
-                                            <th>Name</th>
-                                            <th>Address</th>
-                                            <th>ZIP</th>
-                                            <th>Region</th>
-                                            <th></th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        {venues.map((venue, index) => (
-                                            <tr key={index}>
-                                                {venueFields.map(field => (
-                                                    <td key={field}>
-                                                        <input
-                                                            value={venue[field]}
-                                                            onChange={e =>
-                                                                updateVenue(
-                                                                    index,
-                                                                    field,
-                                                                    e.target.value
-                                                                )
-                                                            }
-                                                        />
-                                                    </td>
-                                                ))}
-                                                <td>
-                                                    <button
-                                                        type="button"
-                                                        className="btn btn-danger"
-                                                        onClick={() => {
-                                                            setVenues(prev =>
-                                                                prev.filter(
-                                                                    (_, i) => i !== index
-                                                                )
-                                                            );
-                                                            setMessage("");
-                                                        }}
-                                                    >
-                                                        Delete
-                                                    </button>
-                                                </td>
-                                            </tr>
-                                        ))}
-                                        </tbody>
-                                    </table>
-                                </div>
                             </section>
 
                             <section>
+                                <div style={{display: "flex", flexDirection: "row"}}>
+
                                 <div className="favorites-section-header">
                                     <h4><img alt={"wtf"} style={{width: "24px", height: "20px", marginTop: "20px"}}
                                              src={"/icons8-image-64.png"}/> Images</h4>
-                                    <button
-                                        className={"btn btn-secondary"}
-                                        type="button"
-                                        onClick={() =>
-                                            setImages(prev => [...prev, emptyImage()])
-                                        }
-                                    >
-                                        + Add Image
-                                    </button>
                                 </div>
-
+                                    {images.length === 0 ? (
+                                        <div style={{margin:"60px"}}>
+                                            <p>No favorite images saved.</p>
+                                        </div>
+                                    ) : (
                                 <div className="favorites-table-wrapper">
                                     <table>
                                         <thead>
@@ -335,7 +357,7 @@ export default function Favorites() {
                                                     />
                                                 </td>
                                                 <td>
-                                                    <img src={image.url} alt="Image" style={{
+                                                    <img src={image.url || "/icons8-image-64.png"} alt="Image" style={{
                                                         width: "60px",
                                                         height: "50px",
                                                         padding: "8px",
@@ -362,9 +384,23 @@ export default function Favorites() {
                                         ))}
                                         </tbody>
                                     </table>
+                                </div>)}
+                                </div>
+                                <div style={{display: "flex", margin: "8px", justifyContent: "flex-end"}}>
+                                    <button
+                                        className={"btn btn-secondary"}
+                                        type="button"
+                                        onClick={() =>
+                                            setImages(prev => [...prev, emptyImage()])
+                                        }
+                                    >
+                                        + Add Image URL
+                                    </button>
+                                    <button className="btn btn-primary" onClick={() => setShowImageUpload(true)}>
+                                        {showImageUpload ? 'Uploading...' : 'Upload Image...'}
+                                    </button>
                                 </div>
                             </section>
-                            <hr/>
                             <div style={{display: "flex", flexDirection: "row", justifyContent: "space-evenly", width: "100%"}}>
                             {/* DEFAULTS */}
                             <section style={{width: "50%"}}>
