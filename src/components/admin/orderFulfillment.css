@@ -2,7 +2,7 @@
     display: grid;
     grid-template-columns: 20% 80%;
     width: 100%;
-    min-height: 500px;
+    min-height: 600px;
 }
 
 .fulfillment-orders-pane {

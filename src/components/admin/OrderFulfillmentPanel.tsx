@@ -11,8 +11,15 @@ import {api} from "../../utils/api";
 import {EventDetail} from "../dashboard/events/eventDetailTypes.interface";
 import {Platform, PlatformStatus} from "../dashboard/events/platforms/platformTypes.interface";
 import {EventCompletionLog} from "../dashboard/events/EventCompletionLog";
+import TabList from "@mui/lab/TabList";
+import Tab from "@mui/material/Tab";
+import TabPanel from "@mui/lab/TabPanel";
+import Box from "@mui/material/Box";
+import TabContext from "@mui/lab/TabContext";
 import Modal from "../Modal";
 import EventDetailView from "../dashboard/EventDetailView";
+import ProPlatformControlPanel from "./ProPlatformControlPanel";
+import {NewWindow} from "../NewWindow";
 
 interface OrderFulfillmentPanelProps {
     orders: ProOrder[];
@@ -27,8 +34,23 @@ export default function OrderFulfillmentPanel({   orders,
     const [selectedOrder, setSelectedOrder] =
         useState<ProOrder | null>(orders[0]);
     const [showEventDetailForm, setShowEventDetailForm] = useState(false);
+    const [ tabValue, setTabValue] = React.useState('1');
+    const [proDashboardIsOpen, setProDashboardIsOpen] = useState(true);
 
-    // Orders point to Events which Admin works on
+    const handleChange = (event: React.SyntheticEvent, newValue: string) => {
+        setTabValue(newValue);
+    };
+
+    function truncateString(str: string | undefined, limit: number = 80, ending: string = '...'): string {
+        if(!str){
+            return "unknown"
+        }
+
+        if (str.length <= limit) {
+            return str;
+        }
+        return str.slice(0, limit - ending.length) + ending;
+    }
 
     // Cache of order -> event
     const orderEventMap = new Map<string, EventDetail>();
@@ -161,8 +183,31 @@ export default function OrderFulfillmentPanel({   orders,
 
             {/* RIGHT: Selected Order */}
             <div className="fulfillment-platforms-pane">
-                <div className="promote-panel-title" style={{width: '94%', padding: '8px', borderRadius: "6px"}}>
-                    {selectedOrder?.order_fulfilled_at ? "✅" : (!selectedOrder? "🔘️": "🔴")}&nbsp;{event? event.title : <i>Select Event</i>}
+                <div className="promote-panel-title" style={{width: '94%', padding: '6px', borderRadius: "6px", flexDirection: "row"}}>
+                    {selectedOrder?.order_fulfilled_at ? "✅" : (!selectedOrder? "🔘️": "🔴")}&nbsp;{event? truncateString(event.title, 50) : <i>Select Event</i>}
+                    {(event) && (
+                        <button className="btn btn-secondary"
+                                style={{margin: "8px", height: "40px"}}
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    setShowEventDetailForm(true);
+                                }}
+                        >
+                            <img src={"/icons8-preview-48-coral.png"} style={{width: "24px", height: "24px"}}/>
+                            View
+                        </button>
+                    )}
+                    {selectedOrder?.order_fulfilled_at ?
+                        <h4>Fulfilled at {selectedOrder.order_fulfilled_at}</h4> :
+                        <button className={"btn btn-secondary"}
+                                style={{margin: "8px", height: "40px"}}
+                                disabled={!selectedOrder}
+                                onClick={() => markOrderFulfilled(selectedOrder)}>
+                            <img src={"/icons8-star-48-black.png"} style={{width: "24px", height: "24px"}}/>
+
+                            Mark Order Fulfilled
+                        </button>
+                    }
                 </div>
                 { event && !selectedOrder && (
                     <div className="no-order-selected">
@@ -171,55 +216,70 @@ export default function OrderFulfillmentPanel({   orders,
                 )}
                 {event && selectedOrder && (
                     <div>
-                        <div style={{display: "flex", flexDirection: "row", gap: "15px"}}>
-                            <div className="fulfillment-order-number">
-                                Event ID: {selectedOrder.event_id}<br/>
-                                Order ID: {selectedOrder.order_id}<br/>
-                                Event Date: {event.start_datetime}
-                            </div>
-                            {(event) && (
-                                <button className="btn btn-secondary"
-                                        style={{margin: "8px", height: "40px"}}
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            setShowEventDetailForm(true);
-                                        }}
+                        <Box sx={{ width: '100%', typography: 'body1' }}>
+                            <TabContext value={tabValue}>
+                                <TabList
+                                    onChange={handleChange}
+                                    aria-label="lab tabs"
+                                    sx={{ borderBottom: 1, borderColor: 'divider' }}
                                 >
-                                    <img src={"/icons8-preview-48-coral.png"} style={{width: "24px", height: "24px"}}/>
-                                    View
-                                </button>
-                            )}
-                            <div>
-                                {selectedOrder.order_fulfilled_at ?
-                                    <h4>Fulfilled at {selectedOrder.order_fulfilled_at}</h4> :
-                                    <button className={"btn btn-secondary"}
-                                            style={{margin: "8px", height: "40px"}}
-                                            onClick={() => markOrderFulfilled(selectedOrder)}>
-                                        Mark Order Fulfilled
-                                    </button>
-                                }
-                            </div>
-                        </div>
+                                    <Tab label="🛠️ DIY" value="1" style={{fontSize: "18px", color: "black", fontWeight: "bold"}} />
+                                    <Tab label="🤖 PRO" value="2" style={{fontSize: "18px", color: "black", fontWeight: "bold"}} />
+                                </TabList>
+                                <Box sx={{
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    flex: 1,
+                                    minHeight: 0,
+                                    height: "600px",
+                                    overflow: "auto"
+                                }}>
+                                    <TabPanel value="1" tabIndex={0}>
+                                    <PromoteFulfillmentPanel title="DIY">
+                                        <ProgressBar
+                                            platforms={event.platforms}
+                                        />
 
-                        <PromoteFulfillmentPanel title="DIY">
-                            <ProgressBar
-                                platforms={event.platforms}
-                            />
-
-                            <PlatformList
-                                extensionInstalled={true}
-                                event={event}
-                                reload={handleLoadEvent}
-                                updatePlatformStatus={updatePlatformStatus}
-                            />
-                        </PromoteFulfillmentPanel>
-                        <section className="promote-panel" style={{marginTop: "12px"}}>
-                            <div className="promote-panel-title" style={{display: "flex", flexDirection: "row"}}>
-                                <img src={"/icons8-log-64.png"} style={{width: "34px", height: "34px"}}/><p
-                                style={{marginTop: "4px"}}>&nbsp;Log</p>
-                            </div>
-                            <EventCompletionLog event={event} handleRefresh={handleLoadEvent}/>
-                        </section>
+                                        <PlatformList
+                                            extensionInstalled={true}
+                                            event={event}
+                                            reload={handleLoadEvent}
+                                            updatePlatformStatus={updatePlatformStatus}
+                                        />
+                                    </PromoteFulfillmentPanel>
+                                    </TabPanel>
+                                    <TabPanel value="2" tabIndex={1}>
+                                        <button
+                                            type="button"
+                                            className="btn btn-secondary"
+                                            disabled={proDashboardIsOpen}
+                                            onClick={() => setProDashboardIsOpen(true)}
+                                        >
+                                            Show PRO Control Panel
+                                        </button>
+                                        {proDashboardIsOpen && (
+                                                <NewWindow
+                                                    title={"Airhorn PRO Control Panel"}
+                                                    onClose={() => {console.log(`[NewWindow] close`); setProDashboardIsOpen(false);}}
+                                                    windowDimensions={'width=1580,height=100,left=100,top=930'}>
+                                                    <ProPlatformControlPanel event={event}
+                                                                             onClose={() => {
+                                                                                 console.log('[ProPlatformControlPanel] close; proDashboardIsOpen was:', proDashboardIsOpen);
+                                                                                 setProDashboardIsOpen(false);
+                                                                             }}/>
+                                                </NewWindow>
+                                            )}
+                                        <section className="promote-panel" style={{marginTop: "12px"}}>
+                                            <div className="promote-panel-title" style={{display: "flex", flexDirection: "row"}}>
+                                                <img src={"/icons8-log-64.png"} style={{width: "34px", height: "34px"}}/><p
+                                                style={{marginTop: "4px"}}>&nbsp;Log</p>
+                                            </div>
+                                            <EventCompletionLog event={event} handleRefresh={handleLoadEvent}/>
+                                        </section>
+                                    </TabPanel>
+                                </Box>
+                            </TabContext>
+                        </Box>
                     </div>
                 )}
             </div>

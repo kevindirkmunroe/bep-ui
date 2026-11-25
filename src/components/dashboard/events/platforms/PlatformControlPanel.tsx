@@ -1,29 +1,18 @@
 import {useParams, useSearchParams} from "react-router-dom";
-import React, {useEffect} from "react";
+import React, {useCallback, useEffect} from "react";
+import ProPlatformControlPanel from "../../../admin/ProPlatformControlPanel";
 
 export function PlatformControlPanel(){
+
+    const CHANNEL_NAME = 'airhorn-platform-popup-control';
+
     const [searchParams, setSearchParams] = useSearchParams();
-
-    useEffect(() => {
-        const handleMessage = (event: MessageEvent) => {
-            if (event.source !== window) return;
-            if (event.origin !== window.location.origin) return;
-            console.log(`[PlatformControlPanel] handling message: ${JSON.stringify(event.data)}`);
-            if (event.data?.type === "CLOSE_SUBMISSION_WINDOWS_COMPLETE") {
-                window.close();
-            }
-        };
-
-        window.addEventListener("message", handleMessage);
-
-        return () => window.removeEventListener("message", handleMessage);
-    }, []);
 
     const handleCloseWindows = () => {
         let pId, rId;
         const p = searchParams.get("platformWindowId");
         if(p){
-           pId = parseInt(p, 10);
+            pId = parseInt(p, 10);
         }
         const q = searchParams.get("referenceWindowId");
         if(q){
@@ -40,6 +29,38 @@ export function PlatformControlPanel(){
             window.location.origin
         );
     }
+
+    // Close Windows message originating from 'Mark Submitted' button in DIY mode...
+    useEffect(() => {
+        const handleMessage = (event: MessageEvent) => {
+            if (event.source !== window) return;
+            if (event.origin !== window.location.origin) return;
+            console.log(`[PlatformControlPanel] handling message: ${JSON.stringify(event.data)}`);
+            if (event.data?.type === "CLOSE_SUBMISSION_WINDOWS_COMPLETE") {
+                window.close();
+            }
+        };
+
+        window.addEventListener("message", handleMessage);
+
+        return () => window.removeEventListener("message", handleMessage);
+    }, []);
+
+
+    // Close Windows message originating from 'Skip' or 'Next' button in PRO mode...
+    useEffect(() => {
+        const channel = new BroadcastChannel(CHANNEL_NAME);
+        channel.onmessage = (event) => {
+            if (event.data?.type === 'CLOSE_ALL') {
+                handleCloseWindows();
+            }
+        };
+        return () => {
+            channel.close();
+        };
+    }, [handleCloseWindows]);
+
+
     return (
         <div style={{height: "150px"}}>
             <div style={{display: "flex", marginLeft: "16px", marginBottom: "12px", alignItems: "center", gap: "2px", cursor: "pointer"}}>

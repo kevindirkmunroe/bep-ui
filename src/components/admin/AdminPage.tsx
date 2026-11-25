@@ -91,7 +91,7 @@ export default function AdminPage() {
     };
 
     return (
-        <div style={{padding: "30px", textAlign: "left", backgroundColor: "#FEF2F2"}}>
+        <div style={{textAlign: "left", minHeight: "1000px", backgroundColor: "#FEF2F2"}}>
 
             <Box sx={{ width: '100%', typography: 'body1' }}>
                 <TabContext value={tabValue}>
@@ -109,7 +109,7 @@ export default function AdminPage() {
                         flexDirection: "column",
                         flex: 1,
                         minHeight: 0,
-                        height: "600px",
+                        height: "800px",
                         overflow: "auto"
                     }}>
                         <TabPanel value="1" tabIndex={0}>

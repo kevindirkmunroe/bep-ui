@@ -56,7 +56,7 @@ export function Banner() {
         <>
         <div style={{
             width: "100%",
-            padding: "12px 20px",
+            padding: "12px 20px 0px",
             backgroundColor: "#fff",
             color: "#D2492C",
             display: "flex",
@@ -131,9 +131,11 @@ export function Banner() {
                             onClick={handleAdmin}
                             style={{
                                 marginLeft: '34px',
+                                height: "40px",
                                 fontSize: "16px",
-                                borderRadius: "4px",
+                                borderRadius: "10px",
                                 cursor: "pointer",
+                                marginRight: "12px",
                                 backgroundColor: "#FEF2F2"
                             }}>
                             <p style={{fontSize: "20px", fontWeight: 500}}>&nbsp;&nbsp;🔥Admin</p>

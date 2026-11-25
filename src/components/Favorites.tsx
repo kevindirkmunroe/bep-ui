@@ -401,70 +401,74 @@ export default function Favorites() {
                                     </button>
                                 </div>
                             </section>
-                            <div style={{display: "flex", flexDirection: "row", justifyContent: "space-evenly", width: "100%"}}>
-                            {/* DEFAULTS */}
-                            <section style={{width: "50%"}}>
-                                <div className="favorites-section-header">
-                                    <h4><img alt={"wtf"} style={{width: "28px", height: "28px"}}
-                                             src={"/icons8-form-24-black.png"}/>&nbsp;Default Field Values</h4>
-                                </div>
-                                <div className="favorites-table-wrapper">
-                                    <table className="favorites-key-value">
-                                        <thead>
-                                        <tr><th>Field</th><th>Default Value</th></tr>
-                                        </thead>
-                                        <tbody>
-                                        {defaultFields.map(field => (
-                                            <tr key={field}>
-                                                <td>{field}</td>
-                                                <td>
-                                                    {field === "description" || field === "description_short" ? (
-                                                        <textarea
-                                                            rows={3}
-                                                            value={defaults[field]}
-                                                            onChange={e => updateDefault(field, e.target.value)}
-                                                        />
-                                                    ) : (
-                                                        <input
-                                                            value={defaults[field]}
-                                                            onChange={e => updateDefault(field, e.target.value)}
-                                                        />
-                                                    )}
-                                                </td>
-                                            </tr>
-                                        ))}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </section>
 
-                            {/* MAPPINGS */}
-                            <section style={{width: "50%", marginLeft: "8px"}}>
-                                <div className="favorites-section-header">
-                                    <h4><img alt={"wtf"} style={{width: "32px", height: "28px"}}
-                                             src={"/Google_Sheets_Logo_05.2026.png"}/>&nbsp;Google Sheets Mappings</h4>
+                            <div style={{display: "flex", flexDirection: "row"}}>
+
+                                <h5><img alt={"wtf"} style={{width: "32px", height: "28px"}}
+                                             src={"/Google_Sheets_Logo_05.2026.png"}/><br/>Google Sheets</h5>
+                                <div style={{display: "flex", flexDirection: "row", justifyContent: "space-evenly", width: "100%"}}>
+                                    {/* DEFAULTS */}
+                                    <section style={{width: "50%"}}>
+                                        <div className="favorites-section-header">
+                                            <h4>Default Field Values</h4>
+                                        </div>
+                                        <div className="favorites-table-wrapper">
+                                            <table className="favorites-key-value">
+                                                <thead>
+                                                <tr><th>Field</th><th>Default Value</th></tr>
+                                                </thead>
+                                                <tbody>
+                                                {defaultFields.map(field => (
+                                                    <tr key={field}>
+                                                        <td>{field}</td>
+                                                        <td>
+                                                            {field === "description" || field === "description_short" ? (
+                                                                <textarea
+                                                                    rows={3}
+                                                                    value={defaults[field]}
+                                                                    onChange={e => updateDefault(field, e.target.value)}
+                                                                />
+                                                            ) : (
+                                                                <input
+                                                                    value={defaults[field]}
+                                                                    onChange={e => updateDefault(field, e.target.value)}
+                                                                />
+                                                            )}
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </section>
+
+                                    {/* MAPPINGS */}
+                                    <section style={{width: "50%", marginLeft: "8px"}}>
+                                        <div className="favorites-section-header">
+                                            <h4>Airhorn ← Google Sheets</h4>
+                                        </div>
+                                        <div className="favorites-table-wrapper">
+                                            <table className="favorites-key-value">
+                                                <thead>
+                                                <tr><th>Airhorn Field Name</th><th>Your Field Name</th></tr>
+                                                </thead>
+                                                <tbody>
+                                                {mappingFields.map(field => (
+                                                    <tr key={field}>
+                                                        <td>{field}</td>
+                                                        <td>
+                                                            <input
+                                                                value={mappings[field]}
+                                                                onChange={e => updateMapping(field, e.target.value)}
+                                                            />
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </section>
                                 </div>
-                                <div className="favorites-table-wrapper">
-                                    <table className="favorites-key-value">
-                                        <thead>
-                                        <tr><th>Airhorn Field Name</th><th>Your Field Name</th></tr>
-                                        </thead>
-                                        <tbody>
-                                        {mappingFields.map(field => (
-                                            <tr key={field}>
-                                                <td>{field}</td>
-                                                <td>
-                                                    <input
-                                                        value={mappings[field]}
-                                                        onChange={e => updateMapping(field, e.target.value)}
-                                                    />
-                                                </td>
-                                            </tr>
-                                        ))}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </section>
                             </div>
 
                             {error && <p className="favorites-error">{error}</p>}
