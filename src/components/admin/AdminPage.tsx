@@ -28,6 +28,7 @@ export interface ProOrder {
     last_name: string;
     order_id: string;
     image: string;
+    start_datetime: Date;
     event_id: string;
     title: string;
     created_at: string;
@@ -72,6 +73,10 @@ export default function AdminPage() {
         loadInviteRequests();
         loadProOrders();
     }, []);
+
+    const updateOrders = async () => {
+        await loadProOrders();
+    }
 
     const onApprove = async (request: InviteRequest) => {
 
@@ -121,7 +126,7 @@ export default function AdminPage() {
                                 Unfulfilled Only
                             </button>
                             &nbsp;({visibleOrders.length})
-                            <OrderFulfillmentPanel orders={visibleOrders}/>
+                            <OrderFulfillmentPanel orders={visibleOrders} onUpdateOrders={updateOrders}/>
 
                             {inviteRequests?.length === 0 && (
                                 <p>No pending Orders to fulfill.</p>

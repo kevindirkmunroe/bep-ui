@@ -52,7 +52,7 @@ export default function ServiceSelectionPage({userId, onSelectService}  : Servic
                                         e.stopPropagation();
                                         onSelectService(ServiceSelectionStatus.DIY)
                                     } : undefined }>
-                                {diyEnabled ? "Choose DIY" : "Unavailable during Beta"}
+                                {diyEnabled ? "Select DIY" : "Unavailable during Beta"}
                             </button>
                         </div>
 
@@ -62,7 +62,8 @@ export default function ServiceSelectionPage({userId, onSelectService}  : Servic
                             <p>Hand off the promotion work to Airhorn.events custom workflow.</p>
 
                             <div className="priceRow">
-                                <div className="mini"><span>ONE-TIME EVENT</span><strong><br/>🔥BETA Intro Price 🔥 $9.95</strong></div>
+                                <div className="mini"><span>ONE-TIME EVENT</span><strong style={{textDecoration: "line-through"}}>$19.95</strong>
+                                    <br/>(🔥BETA🔥)<b>FREE</b></div>
                             </div>
 
                             <ul>
@@ -74,7 +75,23 @@ export default function ServiceSelectionPage({userId, onSelectService}  : Servic
                             <button className="btn" style={{fontSize: "16px"}} onClick={(e) => {
                                 e.stopPropagation();
                                 onSelectService(ServiceSelectionStatus.PRO)}
-                            }>Submit to PRO</button>
+                            }>Select PRO</button>
+                        </div>
+
+                        <div className="card">
+                            <div className="eyebrow">Pro Service XL (PROXL)</div>
+                            <h3>Bundle all your events. We promote them all.</h3>
+                            <p>Deploy a Calendar-ful of events into the Airhorn.events custom workflow.</p>
+
+                            <div className="priceRow">
+                                <div className="mini"><i>up to</i>&nbsp;<span>THREE CALENDAR MONTHS</span><br/><strong>CONTACT US:</strong>&nbsp;<a href="mailto:info@airhorn.events">info@airhorn.events</a>
+                                </div>
+                            </div>
+
+                            <ul>
+                                <li>PRO service applied to all your events</li>
+                                <li>Custom Bulk Event Tracking</li>
+                            </ul>
                         </div>
                     </div>
                     <div style={{paddingTop: "10px", fontSize: "16px"}}>

@@ -71,7 +71,7 @@ export default function App() {
               <Route path="/payment-cancelled" element={<PaymentCancelledPage />} />
 
 
-              <Route path="/admin" element={<AdminPage />} />
+              <Route path="/user-admin" element={<AdminPage />} />
 
               {/* Dashboard */}
               <Route

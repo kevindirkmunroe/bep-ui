@@ -34,7 +34,7 @@ export function Banner() {
     }
 
     const handleAdmin = () => {
-        navigate("/admin");
+        navigate("/user-admin");
     }
 
     const handleChangePassword = async () => {

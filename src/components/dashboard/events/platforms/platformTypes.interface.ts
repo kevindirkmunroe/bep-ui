@@ -7,6 +7,8 @@ export type PlatformStatus =
     | "not_started"
     | "in_progress"
     | "submitted"
+    | "skipped"
+    | "error"
     | "published";
 
 export interface PlatformData {

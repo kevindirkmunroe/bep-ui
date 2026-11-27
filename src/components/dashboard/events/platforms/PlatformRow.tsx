@@ -219,6 +219,10 @@ export function PlatformRow({ event, platformData, updatePlatformStatus, reload,
             return("🔴")
         }else if(status === 'in_progress'){
             return("🟠")
+        }else if(status === 'skipped'){
+            return("⚫️")
+        }else if(status === 'error'){
+            return("💀️")
         }else{
             return("✅")
         }
@@ -229,6 +233,8 @@ export function PlatformRow({ event, platformData, updatePlatformStatus, reload,
         "in_progress" : "Incomplete",
         "submitted" : "Submitted",
         "published" : "Published",
+        "skipped" : "Skipped",
+        "error" : "Error"
     }
 
 

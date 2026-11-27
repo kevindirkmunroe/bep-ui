@@ -46,6 +46,7 @@ export function EventCrossReferenceWindow(){
     if (error) return <div>Error: {error}</div>;
     if (!event) return <div>Event not found</div>;
 
-    return (<EventDetailView event={event} />)
+    return (
+        <div><title>Airhorn - Event Reference</title><EventDetailView event={event} /></div>)
 }
 

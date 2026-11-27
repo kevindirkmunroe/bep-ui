@@ -11,7 +11,7 @@ import {FormPopulationManager} from "./FormPopulationManager";
 
 type ProState = "submitted" | "in_progress" | "skipped" | "error";
 
-export default function ProPlatformControlPanel({event, onClose}) {
+export default function ProPlatformControlPanel({event, onMarkAndClose, onClose}) {
     const [publishedUrl, setPublishedUrl] = useState<string>("");
     const [state, setState] = useState<ProState>("submitted");
     const [platformIndex, setPlatformIndex] = useState(0);
@@ -49,9 +49,9 @@ export default function ProPlatformControlPanel({event, onClose}) {
 
             if(platforms[platformIndex] === getPlatformFromUrl(platformUrl)){
                 handleSubmit().then(v => {
-                    console.log(`[PlatformRow]  ${platforms[platformIndex]} updated by message ${getPlatformFromUrl(platformUrl)}`);
+                   // console.log(`[ProPlatformControlPanel]  ${platforms[platformIndex]} updated by message ${getPlatformFromUrl(platformUrl)}`);
                 }).catch(e =>{
-                    console.log(`error updating ${platformUrl}: ${e}`);
+                    console.error(`error updating ${platformUrl}: ${e}`);
                 });
             }
         };
@@ -62,8 +62,6 @@ export default function ProPlatformControlPanel({event, onClose}) {
         );
 
         return () => {
-            console.log("[PlatformRow] useEffect CLEANUP");
-
             window.removeEventListener(
                 "AIRHORN_PLATFORM_SUBMITTED",
                 handler
@@ -72,7 +70,6 @@ export default function ProPlatformControlPanel({event, onClose}) {
     }, []);
 
     const updatePlatform = async () => {
-        console.log(`[ProPlatformControlPanel] update platform status=${state} publishedUrl=${publishedUrl}`);
         await api.patch(`/events/${event.event_id}/platforms/${platforms[platformIndex].platform}`, {
             status: state,
             publishedUrl: publishedUrl
@@ -89,12 +86,26 @@ export default function ProPlatformControlPanel({event, onClose}) {
 
     const handleSaveAndNext = async () => {
         try{
-            if(platformIndex < platforms.length -1){
+            if(platformIndex < platforms.length){
                 closePlatformPopupWindows();
                 await updatePlatform();
                 setPublishedUrl("");
+                if(platformIndex + 1 < platforms.length){
+                    FormPopulationManager.fillForm(event, platforms[platformIndex + 1]);
+                }
                 setPlatformIndex(platformIndex + 1);
-                FormPopulationManager.fillForm(event, platforms[platformIndex + 1]);
+            }
+        }catch(error){
+            console.error(`[ProPlatfromControlPanel] Error updating platform ${platforms[platformIndex].platform}`, error);
+        }
+    };
+
+    const handleSaveAndClose = async () => {
+        try{
+            if(platformIndex < platforms.length){
+                closePlatformPopupWindows();
+                await updatePlatform();
+                onMarkAndClose();
             }
         }catch(error){
             console.error(`[ProPlatfromControlPanel] Error updating platform ${platforms[platformIndex].platform}`, error);
@@ -102,11 +113,10 @@ export default function ProPlatformControlPanel({event, onClose}) {
     };
 
     const handleSkip = () => {
-        if(platformIndex < platforms.length -1){
+        if(platformIndex < platforms.length){
             closePlatformPopupWindows();
             setPublishedUrl("");
             setPlatformIndex(platformIndex + 1);
-            FormPopulationManager.fillForm(event, platforms[platformIndex + 1]);
         }
     };
 
@@ -117,7 +127,7 @@ export default function ProPlatformControlPanel({event, onClose}) {
     };
 
     const handleView = () => {
-        if(platformIndex < platforms.length -1){
+        if(platformIndex < platforms.length){
             FormPopulationManager.fillForm(event, platforms[platformIndex]);
         }
     };
@@ -128,16 +138,24 @@ export default function ProPlatformControlPanel({event, onClose}) {
             flexDirection: "column"
         }}>
             <div style={{display: "flex", flexDirection: "row"}}>
-
+                <div style={{padding:'3px', color:"orange"}}>{platforms.length - platformIndex} Left</div>
                 <div>
                     <div style={{display: "flex", flexDirection: "row"}}>
                         <img alt={"platform icon"}
-                             style={{transform: "scale(0.85)", filter: "grayscale(100%)", width: "100px", height: "60px"}}
+                             style={{transform: "scale(0.85)", width: "100px", height: "60px"}}
                              src={PLATFORM_ICONS[platforms[platformIndex].platform]} />
                         <h4>{PRINTABLE_PLATFORM[platforms[platformIndex].platform]}{REQUIRED_AUTH_PLATFORMS.includes(platforms[platformIndex].platform) ? " 🔑": ""}</h4>
                     </div>
                 </div>
-                <div style={{paddingTop: "22px"}}>
+                <div style={{paddingTop: "22px", flexDirection: "row"}}>
+                    <button
+                        type="button"
+                        disabled={platformIndex + 1 === platforms.length}
+                        className="btn btn-secondary"
+                        onClick={handleRestart}
+                    >
+                        Restart &#8635;
+                    </button>
                     <button
                         type="button"
                         style={{height: "30px", marginLeft: "10px"}}
@@ -146,6 +164,14 @@ export default function ProPlatformControlPanel({event, onClose}) {
                         onClick={handleView}
                     >
                         View
+                    </button>
+                    <button
+                        type="button"
+                        disabled={platformIndex + 1 === platforms.length}
+                        className="btn btn-secondary"
+                        onClick={handleSkip}
+                    >
+                        Skip &rarr;&rarr;
                     </button>
                 </div>
                 <div style={{padding: "22px"}}>
@@ -184,22 +210,6 @@ export default function ProPlatformControlPanel({event, onClose}) {
                     <button
                         type="button"
                         disabled={platformIndex + 1 === platforms.length}
-                        className="btn btn-secondary"
-                        onClick={handleRestart}
-                    >
-                        Restart &#8635;
-                    </button>
-                    <button
-                        type="button"
-                        disabled={platformIndex + 1 === platforms.length}
-                        className="btn btn-secondary"
-                        onClick={handleSkip}
-                    >
-                        Skip &rarr;
-                    </button>
-                    <button
-                        type="button"
-                        disabled={platformIndex + 1 === platforms.length}
                         className="btn btn-primary"
                         onClick={handleSaveAndNext}
                     >
@@ -207,10 +217,18 @@ export default function ProPlatformControlPanel({event, onClose}) {
                     </button>
                     <button
                         type="button"
+                        className="btn btn-primary"
+                        onClick={handleSaveAndClose}
+                    >
+                        Save & Close
+                    </button>
+                    <button
+                        style={{marginLeft: "24px"}}
+                        type="button"
                         className="btn btn-secondary-greater"
                         onClick={() => {closePlatformPopupWindows(); onClose();}}
                     >
-                        Close Control
+                        Close
                     </button>
                 </div>
             </div>

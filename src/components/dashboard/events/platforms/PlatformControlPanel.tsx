@@ -63,6 +63,7 @@ export function PlatformControlPanel(){
 
     return (
         <div style={{height: "150px"}}>
+            <title>Airhorn - Close Windows</title>
             <div style={{display: "flex", marginLeft: "16px", marginBottom: "12px", alignItems: "center", gap: "2px", cursor: "pointer"}}>
                 <img
                     src="/airhorn.events.png"

@@ -35,7 +35,7 @@ export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogP
     }, [event]);
 
     const submittedPlatforms = submittedEvent?.platforms.filter(
-        p => p.status === "submitted"
+        p => p.status === "submitted" || p.status === "skipped" || p.status === "error"
     );
 
     function truncateString(str: string | undefined, limit: number, ending: string = '...'): string {
@@ -81,7 +81,7 @@ export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogP
                 </Modal>
             )}
             <div className="completion-event-info">
-                <div style={{display: "flex", flexDirection: "row"}}>
+                <div style={{display: "flex", flexDirection: "row", marginTop: "12px"}}>
                     <img src={"/noun_ResearchPaper_3678033_@700.png"} style={{
                         width: "28px",
                         height: "28px"
@@ -107,7 +107,7 @@ export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogP
                             onClick={handleRefresh}
                             className={"btn btn-secondary"}>
                             <img alt="Refresh" src={"/icons8-refresh-30.png"} style={{width: "24px", height: "24px"}}/>
-                            Refresh Publish Status
+                            Refresh Status
                         </button>
                     </div>
                 </div>
@@ -120,7 +120,7 @@ export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogP
                     <thead>
                     <tr>
                         <th>Delivery Platform</th>
-                        <th>Date Submitted</th>
+                        <th>Date Completed</th>
                         <th>Delivery Status</th>
                         <th>Tracking Code</th>
                         <th>Clicks</th>
@@ -143,8 +143,8 @@ export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogP
                             </td>
 
                             <td style={{minWidth: "180px"}}>{formatDate(p.date_published)}</td>
-                            <td>{AUTO_PUBLISHED_PLATFORMS.includes(p.platform)? "Published":
-                                "Submitted pending Verification"}</td>
+                            <td>{p.status === 'published' ? (AUTO_PUBLISHED_PLATFORMS.includes(p.platform)? "Published":
+                                "Submitted pending Verification") : p.status}</td>
                             <td>{encode(p.tracking_code)}</td>
                             <td>{p.click_count}</td>
                             <td style={{maxWidth: "240px"}}><a target="_blank" href={p.published_url}>{p.published_url}</a></td>

@@ -13,7 +13,7 @@ export function getEventStatusFromPlatforms(event: EventDetail) {
         return "published";
     }
 
-    if (statuses.some(s => s === "in_progress")) {
+    if (statuses.some(s => (s === "in_progress" || s === "skipped" || s === "error"))) {
         return "in_progress";
     }
 

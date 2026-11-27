@@ -20,12 +20,15 @@ import Modal from "../Modal";
 import EventDetailView from "../dashboard/EventDetailView";
 import ProPlatformControlPanel from "./ProPlatformControlPanel";
 import {NewWindow} from "../NewWindow";
+import {formatDateTime} from "../../utils/DateTime";
 
 interface OrderFulfillmentPanelProps {
     orders: ProOrder[];
+    onUpdateOrders: () => Promise<void>;
 }
 
 export default function OrderFulfillmentPanel({   orders,
+                                                    onUpdateOrders
                                               }: OrderFulfillmentPanelProps) {
 
     const userCtx = useUser();
@@ -97,6 +100,7 @@ export default function OrderFulfillmentPanel({   orders,
     const markOrderFulfilled = async (order: ProOrder) => {
         try{
             await api.put(`/admin/fulfill-order`, {order_id: order.order_id});
+            await onUpdateOrders();
         }catch(err){
             console.error(`[OrderFulfillmentPanel] error overriding fulfill ${order.order_id}: ${err}`);
         }
@@ -173,8 +177,9 @@ export default function OrderFulfillmentPanel({   orders,
                              }
                         >
                             <div className="fulfillment-order-title" style={{display: 'flex', flexDirection: 'column', fontSize: '16px'}}>
-                                <b>👤{order.first_name}&nbsp;{order.last_name}</b>
                                 <div style={{display: 'flex', flexDirection: "row"}}><p style={{fontSize: '8px'}}>{order.order_fulfilled_at ? "✅" : "🔴"}</p> &nbsp;{order.title}</div>
+                                <div style={{fontSize:"14px"}}>&nbsp;&nbsp;⏺&nbsp;{formatDateTime(order.start_datetime.toLocaleString())}</div>
+                                <i style={{fontSize:"14px"}}>&nbsp;&nbsp;👤&nbsp;{order.first_name}&nbsp;{order.last_name}</i>
                             </div>
                         </div>
                     ))}
@@ -204,7 +209,6 @@ export default function OrderFulfillmentPanel({   orders,
                                 disabled={!selectedOrder}
                                 onClick={() => markOrderFulfilled(selectedOrder)}>
                             <img src={"/icons8-star-48-black.png"} style={{width: "24px", height: "24px"}}/>
-
                             Mark Order Fulfilled
                         </button>
                     }
@@ -255,16 +259,19 @@ export default function OrderFulfillmentPanel({   orders,
                                             disabled={proDashboardIsOpen}
                                             onClick={() => setProDashboardIsOpen(true)}
                                         >
-                                            Show PRO Control Panel
+                                            &#x25B6;&nbsp;Run PRO Workflow
                                         </button>
                                         {proDashboardIsOpen && (
                                                 <NewWindow
-                                                    title={"Airhorn PRO Control Panel"}
+                                                    title={"Airhorn - PRO Control Panel"}
                                                     onClose={() => {console.log(`[NewWindow] close`); setProDashboardIsOpen(false);}}
                                                     windowDimensions={'width=1580,height=100,left=100,top=930'}>
                                                     <ProPlatformControlPanel event={event}
-                                                                             onClose={() => {
-                                                                                 console.log('[ProPlatformControlPanel] close; proDashboardIsOpen was:', proDashboardIsOpen);
+                                                                             onMarkAndClose={async ()  => {
+                                                                                 await markOrderFulfilled(selectedOrder);
+                                                                                 setProDashboardIsOpen(false);
+                                                                             }}
+                                                                             onClose={async ()  => {
                                                                                  setProDashboardIsOpen(false);
                                                                              }}/>
                                                 </NewWindow>

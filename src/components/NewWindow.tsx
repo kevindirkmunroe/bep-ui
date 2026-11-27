@@ -36,12 +36,9 @@ export function NewWindow({ title, onClose, children, windowDimensions }) {
         });
         const handleBeforeUnload = () => onCloseRef.current?.();
         newWindow.addEventListener('beforeunload', handleBeforeUnload);
-        console.log('[NewWindow] setup complete');
         return () => {
-            console.log('[NewWindow] cleanup running -> closing popup');
             newWindow.removeEventListener('beforeunload', handleBeforeUnload);
             newWindow.close();
-            console.log('[NewWindow] newWindow.closed =', newWindow.closed);
         };
     }, []);
     return container ? createPortal(children, container) : null;

@@ -47,11 +47,12 @@ export class FormPopulationManager {
 
     static async fillForm(event: EventDetail, platformData: PlatformData){
 
+            const eventCopy = {...event};
+
             const platform = platformData.platform;
             const tracking_code = platformData.tracking_code;
-            // 1. Order Extension to open windows
-            console.log(`[FormPopulationManager] Opening form + reference window...`);
 
+            // 1. Order Extension to open windows
             const platformUrl = getPlatformUrl(platform);
             const url = new URL(
                 `/xr/events/${event.event_id}`,
@@ -72,44 +73,45 @@ export class FormPopulationManager {
             // 2. Create payload with platform and region
             let pl = null;
             try {
-                pl = await buildPayload(event, platform)
+                pl = await buildPayload(eventCopy, platform)
             }catch(err){
                 console.log(`[PlatformRow] error creating payload for ${platform}: ${err}`);
             }
 
             // 3. Update database
-            try {
-                await api.patch(
-                    `/events/${event.event_id}/platforms/${platform}`,
-                    {
-                        external_url: event.website,
-                        status: "in_progress",
-                        payload: pl,
-                    }
-                );
-            }catch(err){
-                console.log(`[PlatformRow] error updating platform ${platform}: ${err}`);
-            }
+            // TODO: confirm ProPlatformControlPanel handles update.
+            // try {
+            //     await api.patch(
+            //         `/events/${event.event_id}/platforms/${platform}`,
+            //         {
+            //             external_url: event.website,
+            //             status: "in_progress",
+            //             payload: pl,
+            //         }
+            //     );
+            // }catch(err){
+            //     console.log(`[PlatformRow] error updating platform ${platform}: ${err}`);
+            // }
 
             // 4. Switch website with tracking URL
             const trackingUrl= buildTrackingUrl(tracking_code);
-            event.website = trackingUrl;
-            event.description = `${event.description}\n\n${trackingUrl}`;
+            eventCopy.website = trackingUrl;
+            eventCopy.description = `${event.description}\n\n${trackingUrl}`;
 
             // 5. post event for extension
-            event.region = pl?.region;
-            event.city = pl?.city ?? undefined;
-            event.address_fields = pl?.address_fields;
+            eventCopy.region = pl?.region;
+            eventCopy.city = pl?.city ?? undefined;
+            eventCopy.address_fields = pl?.address_fields;
             // Break start time into wall-clock event time.
-            const localDT = toLocalDateTimeString(event.start_datetime);
-            event.date_fields = buildDateFields(localDT);
+            const localDT = toLocalDateTimeString(eventCopy.start_datetime);
+            eventCopy.date_fields = buildDateFields(localDT);
 
             window.postMessage(
                 {
                     type: `AIRHORN_AUTOFILL_${platform}`,
                     platform,
                     payload: {
-                        ...event,
+                        ...eventCopy,
                     }
                 },
                 "*"
