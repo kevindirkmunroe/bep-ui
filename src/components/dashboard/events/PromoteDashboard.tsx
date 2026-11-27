@@ -86,17 +86,31 @@ export default function PromoteDashboard() {
     }, []);
 
     const onCreateUpdateOrder = async (selection: ServiceSelectionStatus) => {
+        const isBeta = import.meta.env.VITE_APP_MODE_BETA;
+        console.log(`import.meta.env.VITE_APP_MODE_BETA = ${import.meta.env.VITE_APP_MODE_BETA}`);
         if(!eventOrder){
+            console.log(`[PromoteDashboard] CREATING NEW ORDER...`);
             const newOrder = {
                 promote_selection: selection,
                 event_id: eventId,
-                retry_count: 0
+                retry_count: 0,
             }
-            const result = await api.post(`/orders`, newOrder);
+            const paidNewOrder = {
+                promote_selection: selection,
+                event_id: eventId,
+                retry_count: 0,
+                payment_completed_at: new Date()
+            }
+            const result = await api.post(`/orders`, isBeta === 'true' ? paidNewOrder : newOrder);
             setEventOrder(result.data as EventOrder);
         }else{
+            console.log(`[PromoteDashboard] UPDATING ORDER...`);
             // update order selection
             eventOrder.promote_selection = selection;
+            if(isBeta === 'true'){
+                console.log(`[PromoteDashboard] BETA SETTING payment_completed_at`);
+                eventOrder.payment_completed_at = new Date();
+            }
             await api.put(`/orders/${eventOrder.order_id}`, eventOrder);
         }
 
@@ -104,16 +118,7 @@ export default function PromoteDashboard() {
         //
         // In BETA DIY mode is free. Mark the order as paid.
         //
-        const isBeta = import.meta.env.VITE_APP_MODE_BETA;
-        if(isBeta === 'true'){
-            const updatedOrder = {
-                // promote_selection: ServiceSelectionStatus.DIY,
-                payment_completed_at: new Date(),
-                order_fulfilled_at: new Date()
-            }
-            await api.put(`/orders/${eventOrder?.order_id}`, updatedOrder);
-
-        }else{
+        if(!(isBeta === 'true')){
             // Show Stripe integration
             setShowEventOrderModal(true);
         }
