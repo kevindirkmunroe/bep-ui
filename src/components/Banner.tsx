@@ -12,7 +12,6 @@ import BaseDialog, {DialogState} from "./BaseDialog";
 export function Banner() {
     const { setUser, user } = useUser();
     const navigate = useNavigate();
-    const [showForm, setShowForm] = useState(false);
     const [dialog, setDialog] = useState<DialogState>(null);
 
     const handleLogout = () => {
@@ -35,10 +34,6 @@ export function Banner() {
 
     const handleAdmin = () => {
         navigate("/user-admin");
-    }
-
-    const handleChangePassword = async () => {
-        setShowForm(true);
     }
 
     const handleLandingClick = () => {
@@ -91,39 +86,37 @@ export function Banner() {
             )}
             {user && (
                 <div style={{display: "flex", alignItems: "right", marginRight: "50px", marginTop: "16px"}}>
-                    {user?.firstName && (
-                        <div className="banner-button" style={{...userInfoStyle, cursor: "pointer"}}
-                             data-tooltip-id="my-tooltip"
-                             data-tooltip-content="Home"
-                             onClick={() => navigate('/')}>
-                            <img
-                                style={{width: "22px", height: "22px", verticalAlign: "text-bottom", cursor: "pointer"}} src={"/icons8-home-48.png"} alt={'.'}
-                            />&nbsp;
-                            Home
-                            &nbsp;
-                        </div>
-                    )}
+                    {/*{user?.firstName && (*/}
+                    {/*    <div className="banner-button" style={{...userInfoStyle, cursor: "pointer"}}*/}
+                    {/*         data-tooltip-id="my-tooltip"*/}
+                    {/*         data-tooltip-content="Home"*/}
+                    {/*         onClick={() => navigate('/')}>*/}
+                    {/*        <img*/}
+                    {/*            style={{width: "22px", height: "22px", verticalAlign: "text-bottom", cursor: "pointer"}} src={"/icons8-home-48.png"} alt={'.'}*/}
+                    {/*        />&nbsp;*/}
+                    {/*        Home*/}
+                    {/*        &nbsp;*/}
+                    {/*    </div>*/}
+                    {/*)}*/}
 
                     {user?.firstName && (
-                        <div className="banner-button" style={{...userInfoStyle, cursor: "pointer"}}
-                             data-tooltip-id="my-tooltip"
-                             data-tooltip-content="Change Password"
-                             onClick={handleChangePassword}>
+                        <div style={{fontSize: "16px", fontWeight: "400"}}>
                             <img
-                                style={{width: "22px", height: "22px", marginLeft: "18px", verticalAlign: "text-bottom"}} src={"/icons8-user-male-30.png"} alt={'.'}
+                                style={{width: "18px", height: "18px", marginLeft: "18px", verticalAlign: "text-bottom"}} src={"/icons8-user-male-30.png"} alt={'.'}
                             />&nbsp;
                             {user.firstName}
                             {user.company && ` | ${user.company}`}
                         </div>
                     )}
-                    <div className="banner-button" style={{marginLeft: '28px', marginTop: "1px", fontSize: "16px" , cursor: "pointer"}}
+                    <div className="banner-button" style={{marginLeft: '28px', marginRight: '32px', fontSize: "16px", cursor: "pointer"}}>
+                        <p onClick={handleLogout}>Logout</p>
+                    </div>
+                    <div className="banner-button" style={{marginLeft: '10px', fontSize: "16px" , cursor: "pointer"}}
                          data-tooltip-id="my-tooltip"
                          data-tooltip-content="About Airhorn.events ...">
                         <p onClick={handleAbout}>About</p>
                     </div>
-                    <div className="banner-button" style={{marginLeft: '16px', marginRight: '32px', marginTop: "1px", fontSize: "16px", cursor: "pointer"}}>
-                        <p onClick={handleLogout}>Logout</p>
-                    </div>
+
                     {user.isAdmin && (
                         <div
                             data-tooltip-id="my-tooltip"
@@ -144,13 +137,6 @@ export function Banner() {
                     <div>
                         <CalendarDate/>
                     </div>
-                    {showForm && (
-                        <div>
-                            <Modal onClose={() => setShowForm(false)}>
-                                <ChangePasswordForm user={user} />
-                            </Modal>
-                        </div>
-                    )}
                 </div>
             )}
         </div>

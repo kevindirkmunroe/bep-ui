@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, {useContext, useEffect, useState} from "react";
 import { api } from "../utils/api"; // Adjust to your Axios instance
 import "./favorites.css";
 import ImageCarousel from "./ImageCarousel";
@@ -7,6 +7,8 @@ import {useParams} from "react-router-dom";
 import Modal from "./Modal";
 import S3ImageUploader from "./dashboard/S3ImageUploader";
 import {FavoriteImageUploader} from "./FavoriteImageUploader";
+import ChangePasswordForm from "./ChangePasswordForm";
+import {useUser} from "../UserContext";
 
 export interface FavoriteVenue {
     name: string;
@@ -89,11 +91,13 @@ export default function Favorites() {
     const [defaults, setDefaults] = useState<Defaults>({ ...DEFAULT_VALUES });
     const [mappings, setMappings] = useState<Mappings>({ ...DEFAULT_MAPPINGS });
     const [loading, setLoading] = useState(true);
+    const [showPasswordForm, setShowPasswordForm] = useState(false);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
     const [showImageUpload, setShowImageUpload] = useState(false);
 
+    const user = useUser();
     const { userId } = useParams<{ userId: string }>();
 
     useEffect(() => {
@@ -200,6 +204,13 @@ export default function Favorites() {
                     <FavoriteImageUploader onImageUploaded={handleImageUpload} onClose={() => setShowImageUpload(false)}/>
                 )
             }
+            {showPasswordForm && (
+                <div>
+                    <Modal onClose={() => setShowPasswordForm(false)}>
+                        <ChangePasswordForm user={user} />
+                    </Modal>
+                </div>
+            )}
 
             {/* LEFT: Carousel */}
             <div style={{ flex: "0 0 200px" }}>
@@ -231,6 +242,23 @@ export default function Favorites() {
                     <div style={{display: "flex", flexDirection: "row"}}>
                         <DashboardTabs/>
                         <div className="favorites">
+                            <section>
+                                <div style={{display: "flex", flexDirection: "row"}}>
+
+                                    <div className="favorites-section-header">
+                                        <h4><img alt={"wtf"} style={{width: "24px", height: "20px", marginTop: "20px"}}
+                                                 src={"/icons8-user-male-30.png"}/><br/> My Profile</h4>
+                                    </div>
+                                    <div style={{alignContent: "center", padding: "10px", marginLeft: "20px", marginTop: "32px"}}>
+                                        <button
+                                            className={"btn btn-secondary"}
+                                            type="button"
+                                            onClick={() => setShowPasswordForm(true)}>
+                                            Change Password
+                                        </button>
+                                    </div>
+                                </div>
+                            </section>
                             <section>
                                 <div style={{display: "flex", flexDirection: "row"}}>
                                     <div className="favorites-section-header">
