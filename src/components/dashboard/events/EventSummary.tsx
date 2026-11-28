@@ -9,6 +9,7 @@ import { createPortal } from "react-dom";
 
 import './eventSummary.css';
 import {formatDateLocal, formatDateTimeLocal, isOlderThanToday} from "../../../utils/DateTime";
+import {EventColors} from "../EventColors";
 
 const overlayStyle = {
     position: "fixed" as const,
@@ -135,23 +136,23 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
     const getEventColor = (event: EventDetail, status: string, isExpired: boolean) => {
         if(status === "submitted"){
             if(isExpired){
-                return '#8F9E8B';
+                return EventColors.PUBLISHED_EXPIRED;
             }
-            return 'green';
+            return EventColors.PUBLISHED;
         }else{
             if(!event.is_locked){
-                return '#F5F5F6';
+                return EventColors.NEW_INACTIVE_EXPIRED;
             }else{
                 if(isPartiallyLive(event)){
                     if(isExpired){
-                        return '#FFBB69';
+                        return EventColors.PUBLISHED_EXPIRED;
                     }
-                    return 'orange';
+                    return EventColors.PUBLISHED;
                 }else{
                     if(isExpired){
-                        return '#D19187';
+                        return EventColors.ACTIVE_EXPIRED;
                     }
-                    return '#D2492C';
+                    return EventColors.ACTIVE;
                 }
             }
         }
@@ -325,7 +326,7 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                             ref={buttonRef}
                             onClick={toggleExpandedMenu}
                             className="btn btn-secondary"
-                            style={{height: "42px"}}
+                            style={{height: "32px", marginTop: "1px"}}
                         >
                             <img
                                 src="/icons8-hamburger-menu-64.png"

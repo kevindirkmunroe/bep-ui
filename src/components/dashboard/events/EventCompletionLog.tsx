@@ -38,17 +38,6 @@ export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogP
         p => p.status === "submitted" || p.status === "skipped" || p.status === "error"
     );
 
-    function truncateString(str: string | undefined, limit: number, ending: string = '...'): string {
-        if(!str){
-            return "unknown"
-        }
-
-        if (str.length <= limit) {
-            return str;
-        }
-        return str.slice(0, limit - ending.length) + ending;
-    }
-
     const formatDate = (date: string | null | undefined) => {
         if (!date) return "—";
 
@@ -130,7 +119,7 @@ export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogP
 
                     <tbody>
                     {submittedPlatforms?.length === 0 && (<tr><td style={{textAlign: "center"}} colSpan={6}>No Data</td></tr>)}
-                    {submittedPlatforms?.map(p => (
+                    {submittedPlatforms?.sort((a, b) => a.platform.localeCompare(b.platform)).map(p => (
                         <tr key={p.platform}>
                             <td style={{minWidth: "200px"}}>
                                 <div className="completion-platform">

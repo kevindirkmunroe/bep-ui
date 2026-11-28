@@ -11,7 +11,6 @@ export function     PlatformList(
     ) {
 
     const sortedPlatforms = event.platforms.sort((a, b) => a.platform.localeCompare(b.platform))
-
     return (
         <div style={{height: '450px', // Fixed height
             marginTop: '10px',

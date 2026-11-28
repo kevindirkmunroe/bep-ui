@@ -303,7 +303,7 @@ export function PlatformRow({ event, platformData, updatePlatformStatus, reload,
                             <img alt={"Mark Submitted"} src={"/icons8-rocket-60-white.png"} style={{width:"24px", height:"24px"}} />Mark Submitted
                         </button>
                     )}
-                    {status === "submitted" && status && (
+                    {status === "submitted" && status && platform !== 'airhorn_calendar' && (
                         <button className="btn btn-primary" onClick={handleReopen}>
                             <img alt={"Redo Autofill"} src={"/icons8-redo-48.png"} style={{width:"24px", height:"24px"}} />
                             Re-Submit Event

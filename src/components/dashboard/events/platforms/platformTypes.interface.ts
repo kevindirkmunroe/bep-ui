@@ -38,7 +38,8 @@ export const PLATFORM_ICONS = {
     "eastbaymagazine": "/east-bay-magazine.png",
     "eastbaytimes": "/east-bay-times.png",
     "patch": "/patch.png",
-    "metrosiliconvalley" : "/metro-silicon-valley.png"
+    "metrosiliconvalley" : "/metro-silicon-valley.png",
+    "airhorn_calendar": "/airhorn.events.png"
 }
 
 export const PRINTABLE_PLATFORM = {
@@ -51,7 +52,8 @@ export const PRINTABLE_PLATFORM = {
     "eastbaymagazine": "East Bay Magazine",
     "eastbaytimes": "East Bay Times",
     "patch": "Patch",
-    "metrosiliconvalley": "Metro Silicon Valley"
+    "metrosiliconvalley": "Metro Silicon Valley",
+    "airhorn_calendar": "Airhorn Calendar (default)"
 }
 
 export const REQUIRED_AUTH_PLATFORMS: Platform[] = ["sfstation", "eastbaymagazine", "eastbaytimes", "patch", "metrosiliconvalley"]

@@ -16,7 +16,7 @@ export default function ProPlatformControlPanel({event, onMarkAndClose, onClose}
     const [state, setState] = useState<ProState>("submitted");
     const [platformIndex, setPlatformIndex] = useState(0);
 
-    const platforms = event.platforms.sort((a, b) => a.platform.localeCompare(b.platform)) || [];
+    const platforms = event.platforms.sort((a, b) => a.platform.localeCompare(b.platform)).filter(p => p.platform !== 'airhorn_calendar') || [];
     const initializedEventRef = useRef<string | null>(null);
 
     useEffect(() => {

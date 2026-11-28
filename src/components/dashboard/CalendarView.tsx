@@ -7,6 +7,7 @@ import { useParams } from "react-router-dom";
 import {isOlderThanToday} from "../../utils/DateTime";
 import {useUser} from "../../UserContext";
 import {useNavigate} from "react-router-dom";
+import {EventColors} from "./EventColors";
 
 interface Event {
     event_id: number;
@@ -104,9 +105,9 @@ export default function CalendarView() {
             }
             if(isPartiallyLive(event)){
                 if(isOlderThanToday(event.start_datetime)){
-                    return {background:'#FFBB69', color: "white"};
+                    return {background: EventColors.PUBLISHED_EXPIRED, color: "white"};
                 }
-                return {background: 'orange', color: 'white'};
+                return {background: EventColors.PUBLISHED, color: 'white'};
             }
             return {background: '#D2492C', color: 'white'}
         }
