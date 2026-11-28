@@ -226,14 +226,10 @@ export default function CalendarView() {
                             {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'not_started' && isPartiallyLive(event) && (
                                 <button
                                     title={"View Submitted Event"}
-                                    className={"btn btn-secondary-greater"}
+                                    className={"btn btn-secondary"}
                                     onClick={() => handleViewEventStatus(event)}
                                     style={{fontSize: "12px", paddingLeft: "10px", paddingRight: "10px",  marginBottom: "3px"}} >
-                                    <img src={"/noun_ResearchPaper_3678033_@700.png"} style={{
-                                        width: "16px",
-                                        height: "16px"
-                                    }}/>
-                                    <b>View Live</b>
+                                    View Live ({event.platforms.reduce((acc, p) => (p.status === 'submitted' ? acc + 1 : acc), 0)})
                                 </button>
                             )}
                         </>

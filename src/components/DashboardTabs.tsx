@@ -16,7 +16,7 @@ export default function DashboardTabs() {
                 className="dashboard-tab"
             >
                 <img alt={"wtf"} style={{fontSize: "15px", width: "20px", height: "20px"}}
-                     src={"/icons8-home-48.png"}/><br/>Home
+                     src={"/icons8-home-48-black.png"}/><br/>Home
             </NavLink>
 
             <NavLink

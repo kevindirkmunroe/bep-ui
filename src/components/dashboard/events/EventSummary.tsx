@@ -231,12 +231,12 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                     </div>
 
                     {/* Column 2: date */}
-                    <div onClick={() => handleListedEventClicked()} style={{fontSize: "16px", fontFamily: "Arial, sans-serif", alignItems: "flex-start"}}>
+                    <div onClick={() => handleListedEventClicked()} style={{fontSize: "14px", fontFamily: "Arial, sans-serif", alignItems: "flex-start"}}>
                         {formatDateLocal(event.start_datetime)}
                     </div>
 
                     {/* Column 3: title */}
-                    <div onClick={() => handleListedEventClicked()} style={{fontSize: "16px", fontFamily: "Arial, sans-serif"}} className="event-summary-title">
+                    <div onClick={() => handleListedEventClicked()} style={{fontSize: "14px", fontFamily: "Arial, sans-serif"}} className="event-summary-title">
                         {event.title}
                     </div>
 
@@ -307,14 +307,15 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                     {!isExpired && status !== 'not_started' && isPartiallyLive(event) && (
                         <button
                             title={"View Submitted Event"}
-                            className={"btn btn-secondary-greater"}
+                            className={"btn btn-secondary"}
                             onClick={() => onViewEventStatus? onViewEventStatus(event) : null}
-                            style={{fontSize: "14px", width: "120px", padding: "10px", paddingTop: "7px", paddingBottom: "7px"}} >
-                            <img src={"/noun_ResearchPaper_3678033_@700.png"} style={{
-                                width: "18px",
-                                height: "18px"
-                            }}/>
-                            <b>View Live</b>
+                            style={{fontSize: "14px", width: "110px", padding: "10px", paddingTop: "7px", paddingBottom: "7px"}} >
+                            {/*<img src={"/noun_ResearchPaper_3678033_@700.png"} style={{*/}
+                            {/*    width: "18px",*/}
+                            {/*    height: "18px"*/}
+                            {/*}}/>*/}
+                            {/* View Live */}
+                             View Live ({event.platforms.reduce((acc, p) => (p.status === 'submitted' ? acc + 1 : acc), 0)})
                         </button>
                     )}
                 </div>
@@ -326,7 +327,7 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                             ref={buttonRef}
                             onClick={toggleExpandedMenu}
                             className="btn btn-secondary"
-                            style={{height: "32px", marginTop: "1px"}}
+                            style={{height: "32px"}}
                         >
                             <img
                                 src="/icons8-hamburger-menu-64.png"
