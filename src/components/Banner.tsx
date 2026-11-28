@@ -86,18 +86,18 @@ export function Banner() {
             )}
             {user && (
                 <div style={{display: "flex", alignItems: "right", marginRight: "50px", marginTop: "16px"}}>
-                    {/*{user?.firstName && (*/}
-                    {/*    <div className="banner-button" style={{...userInfoStyle, cursor: "pointer"}}*/}
-                    {/*         data-tooltip-id="my-tooltip"*/}
-                    {/*         data-tooltip-content="Home"*/}
-                    {/*         onClick={() => navigate('/')}>*/}
-                    {/*        <img*/}
-                    {/*            style={{width: "22px", height: "22px", verticalAlign: "text-bottom", cursor: "pointer"}} src={"/icons8-home-48.png"} alt={'.'}*/}
-                    {/*        />&nbsp;*/}
-                    {/*        Home*/}
-                    {/*        &nbsp;*/}
-                    {/*    </div>*/}
-                    {/*)}*/}
+                    {user?.firstName && (
+                        <div className="banner-button" style={{...userInfoStyle, cursor: "pointer"}}
+                             data-tooltip-id="my-tooltip"
+                             data-tooltip-content="Home"
+                             onClick={() => navigate('/')}>
+                            <img
+                                style={{width: "22px", height: "22px", verticalAlign: "text-bottom", cursor: "pointer"}} src={"/icons8-home-48.png"} alt={'.'}
+                            />&nbsp;
+                            Home
+                            &nbsp;
+                        </div>
+                    )}
 
                     {user?.firstName && (
                         <div style={{fontSize: "16px", fontWeight: "400"}}>

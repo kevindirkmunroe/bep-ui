@@ -201,11 +201,15 @@ export default function HistoryView() {
                                                   p: 0
                                               }}>
 
-                                            <h2 style={{backgroundColor: "#E5E5E5", alignItems: "left"}}>Event
-                                                Performance</h2>
-                                            <EventClicksChart user_id={userId}/>
-                                            <h2 style={{backgroundColor: "#E5E5E5"}}>Platform Performance</h2>
+                                            <h4 style={{padding: "6px", backgroundColor: "#E5E5E5", alignItems: "left"}}>Event
+                                                Performance</h4>
                                             <div style={{display: "flex", flexDirection: "row"}}>
+                                                <EventClicksChart title={"Top 10 Clicked Events (Last 30 Days)"} user_id={userId} window={"30 days"}/>
+                                                <EventClicksChart title={"Top 10 Clicked Events (All Time)"} user_id={userId}/>
+                                            </div>
+
+                                            <h4 style={{backgroundColor: "#E5E5E5"}}>Platform Performance</h4>
+                                            <div style={{padding: "6px", display: "flex", flexDirection: "row"}}>
                                                 <PlatformClicksChart title={"Clicks By Platform (Last 30 Days)"} userId={userId}
                                                                      window={30}/>
                                                 <PlatformClicksChart title={"Clicks By Platform (All Time)"} userId={userId}/>

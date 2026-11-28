@@ -27,7 +27,8 @@ const platformNames: Record<string, string> = {
     eastbaymagazine: "East Bay Magazine",
     eastbaytimes: "East Bay Times",
     patch: "Patch",
-    metrosiliconvalley: "Metro Silicon Valley"
+    metrosiliconvalley: "Metro Silicon Valley",
+    airhorn_calendar: "⭐️Airhorn"
 };
 
 interface PlatformClicksChartProps{

@@ -20,7 +20,9 @@ interface EventClick {
 }
 
 interface EventClicksChartProps {
+    title: string;
     user_id?: string;
+    window?: string;
 }
 
 interface ChartRow extends EventClick {
@@ -50,7 +52,9 @@ const truncateLabel = (label: string, max = 32) =>
         : label;
 
 export default function EventClicksChart({
-                                             user_id
+                                             title,
+                                             user_id,
+                                             window
                                          }: EventClicksChartProps) {
     const [data, setData] = useState<ChartRow[]>([]);
     const [loading, setLoading] = useState(true);
@@ -66,12 +70,14 @@ export default function EventClicksChart({
 
             const API_URL = import.meta.env.VITE_API_BASE_URL || "";
 
-            try {
-                const url = user_id
-                    ? `${API_URL}/admin/analytics/event-clicks/${encodeURIComponent(user_id)}`
-                    : `${API_URL}/admin/analytics/event-clicks`;
+            let endpoint = user_id
+                ? `${API_URL}/admin/analytics/event-clicks/${encodeURIComponent(user_id)}`
+                : `${API_URL}/admin/analytics/event-clicks`;
+            endpoint = endpoint + (window? "?window=30" : "");
 
-                const response = await api.get(url, {
+            try {
+
+                const response = await api.get(endpoint, {
                     signal: controller.signal
                 });
 
@@ -131,7 +137,7 @@ export default function EventClicksChart({
 
     return (
         <div style={{ width: "100%" }}>
-            <h3>Most Popular Events by Clicks (Top 10)</h3>
+            <strong>{title}</strong>
 
             <ResponsiveContainer
                 width="100%"
