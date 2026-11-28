@@ -53,6 +53,7 @@ export function ActiveEventsPage() {
                                   onPromote={handlePromote}/>
                 ))}
             </div>
+            <div style={{width: "100%", marginLeft: "24px", display: "flex", flexDirection: "row", alignItems: "flex-start"}}><strong>Today</strong></div>
             <hr ref={eventScrollRef} style={{color: "lightgray", marginBottom: "12px", width: "95%"}} />
             <div style={{display: "flex", flexDirection: "column", alignItems: "center"}}>
                 {pastEvents.map(e => (
