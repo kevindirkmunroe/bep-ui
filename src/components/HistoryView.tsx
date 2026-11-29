@@ -19,25 +19,26 @@ import {getEventStatusFromPlatforms} from "./dashboard/events/EventStatus";
 import {isOlderThanToday} from "../utils/DateTime";
 import BulkImportHistory from "./BulkImportHistory";
 import DashboardTabs from "./DashboardTabs";
+import {EventColors} from "./dashboard/EventColors";
 
 const getEventColor = (event: EventDetail) => {
     const status = getEventStatusFromPlatforms(event);
     const isExpired = isOlderThanToday(event.start_datetime);
 
     let color = "lightyellow";
-    if(status === "submitted"){
+    if(status === "submitted" || status === "in_progress"){
         if(isExpired){
-            color = '#8F9E8B';
+            color = EventColors.PUBLISHED_EXPIRED;
         }else{
-            color =  'green';
+            color =  EventColors.PUBLISHED;
         }
     }else{
         if(isExpired && event.is_locked){
-            color =  '#D19187';
+            color =  EventColors.ACTIVE_EXPIRED;
         }else if(event.is_locked){
-            color =  '#D2492C';
+            color =  EventColors.ACTIVE;
         }else{
-            color = 'lightgray';
+            color = EventColors.NEW_INACTIVE_EXPIRED;
         }
     }
     return `10px solid ${color}`;
@@ -146,7 +147,7 @@ export default function HistoryView() {
                                             aria-label="lab tabs"
                                             sx={{borderBottom: 1, borderColor: 'divider'}}
                                         >
-                                            <Tab label="🚀 Submitted / Published Events" value="1"/>
+                                            <Tab label="🚀 Submitted / Published" value="1"/>
                                             <Tab label="📈 Metrics" value="2"/>
                                             <Tab label="📦 Bulk Actions" value="3"/>
                                         </TabList>
@@ -156,7 +157,7 @@ export default function HistoryView() {
                                             {/* MASTER */}
                                             <div className="history-event-list">
                                                 <div className="history-list-header">
-                                                    Event History ({events.length})
+                                                    Events ({events.length})
                                                 </div>
 
                                                     <div className="history-event-list-scroll">

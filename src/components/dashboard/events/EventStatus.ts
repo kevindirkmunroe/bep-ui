@@ -8,7 +8,6 @@ export function getEventStatusFromPlatforms(event: EventDetail) {
         return "submitted";
     }
 
-
     if (statuses.some(s => s === "published")) {
         return "published";
     }
