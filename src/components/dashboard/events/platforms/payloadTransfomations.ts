@@ -18,11 +18,12 @@ type PayloadTransformationMap = Record<Platform, PayloadTransformation>;
 
 const indybayTransformation : PayloadTransformation = async (event, platform) : Promise<IndyBayPayload> => {
     let region = "California"; // default to California
+     console.log("[payloadTransformations] zip=" + event.zip + ",platform=" + platform);
     try{
         const res = await api.get(`/mapRegion`,
             {
                 params: {
-                    zip: event.zip?.toString(), platform: platform
+                    zip: event.zip, platform: platform
                 }
             });
         region = res.data.region;
@@ -97,7 +98,6 @@ const patchTransformation: PayloadTransformation = async (event, platform) : Pro
 }
 
 const citySparkTransformation: PayloadTransformation = async (event, platform) : Promise<CitySparkPayload> => {
-    console.log(`citySparkTransformation: address fields: ${JSON.stringify(event.address)}`);
     return {
         name: event.name,
         email: event.email,

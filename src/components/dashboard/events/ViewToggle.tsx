@@ -45,7 +45,7 @@ export default function ViewToggle({setIsListView} : ViewToggleProps) {
                     <Link to={calendarPath}>Calendar</Link>
                 )}
                 <div style={{fontSize: "14px", display: "flex", justifyContent: "flex-start", marginLeft: "4px"}}>
-                    <div style={{...chartStyle, border: "1px solid black", backgroundColor: "#F5F5F6"}}></div>&nbsp;Private/Not Activated
+                    <div style={{...chartStyle, border: "1px solid black", backgroundColor: "#F5F5F6"}}></div>&nbsp;Private
                     <div style={{...chartStyle, backgroundColor: "#D2492C"}}></div>&nbsp;Active
                     <div style={{...chartStyle, backgroundColor: "green"}}></div>&nbsp;Live
                 </div>
