@@ -193,7 +193,7 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
             <div
                 style={{
                     position: "relative",
-                    width: "84%",
+                    width: "78%",
                     paddingLeft: "8px",
                     boxSizing: "border-box",
                     backgroundColor: getEventColor(event, status, isExpired),
@@ -300,7 +300,8 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                                 height: "18px"
                                 }}/>)
                             }
-                            <b>{event.is_locked ? `Publish` : `Activate...`}</b>
+                            <b>{event.is_locked ?
+                                `Publish (${event.platforms.reduce((acc, p) => (p.status !== 'submitted'  ? acc + 1 : acc), 0)})` : `Activate...`}</b>
                         </button>
                     )}
 
@@ -309,13 +310,13 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                             title={"View Submitted Event"}
                             className={"btn btn-secondary"}
                             onClick={() => onViewEventStatus? onViewEventStatus(event) : null}
-                            style={{fontSize: "14px", width: "110px", padding: "10px", paddingTop: "7px", paddingBottom: "7px"}} >
+                            style={{fontSize: "13px", width: "130px", paddingTop: "7px", paddingBottom: "7px"}} >
                             {/*<img src={"/noun_ResearchPaper_3678033_@700.png"} style={{*/}
                             {/*    width: "18px",*/}
                             {/*    height: "18px"*/}
                             {/*}}/>*/}
                             {/* View Live */}
-                             View Live ({event.platforms.reduce((acc, p) => (p.status === 'submitted' ? acc + 1 : acc), 0)})
+                            View Live <i>({event.platforms.reduce((acc, p) => ((p.status === 'submitted' && p.platform !== 'airhorn_calendar') ? acc + 1 : acc), 0)})</i>
                         </button>
                     )}
                 </div>

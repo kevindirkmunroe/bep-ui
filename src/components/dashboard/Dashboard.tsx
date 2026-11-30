@@ -441,7 +441,7 @@ export default function Dashboard() {
                     </div>
                     <div style={{display: "flex", flexDirection: "row"}}>
                         <DashboardTabs/>
-                        <div style={{display: "flex", flexDirection: "column"}}>
+                        <div style={{display: "flex", width: "100%", flexDirection: "column"}}>
                             <div style={{marginTop: "10px", display: "flex", flexDirection: "column"}}>
                                 <div style={{
                                     display: "flex",
