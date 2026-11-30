@@ -310,11 +310,11 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                             title={"View Submitted Event"}
                             className={"btn btn-secondary"}
                             onClick={() => onViewEventStatus? onViewEventStatus(event) : null}
-                            style={{fontSize: "13px", width: "130px", paddingTop: "7px", paddingBottom: "7px"}} >
-                            {/*<img src={"/noun_ResearchPaper_3678033_@700.png"} style={{*/}
-                            {/*    width: "18px",*/}
-                            {/*    height: "18px"*/}
-                            {/*}}/>*/}
+                            style={{fontSize: "13px", width: "140px", paddingTop: "7px", paddingBottom: "7px"}} >
+                            <img src={"/noun_ResearchPaper_3678033_@700.png"} style={{
+                                width: "14px",
+                                height: "14px"
+                            }}/>
                             {/* View Live */}
                             View Live <i>({event.platforms.reduce((acc, p) => ((p.status === 'submitted' && p.platform !== 'airhorn_calendar') ? acc + 1 : acc), 0)})</i>
                         </button>

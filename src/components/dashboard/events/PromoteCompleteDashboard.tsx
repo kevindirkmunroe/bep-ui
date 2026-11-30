@@ -86,9 +86,8 @@ export default function PromoteCompleteDashboard(){
                             </div>
 
                             {/* List completed promotions only: "/events/:eventId" */}
-                            <div style={{marginTop: "2px", marginLeft: "60px", display: "flex", flexDirection: "column"}}>
-                                <EventCompletionLog event={event} handleRefresh={loadEventPlatforms}/>
-                            </div>
+                            <EventCompletionLog event={event} handleRefresh={loadEventPlatforms}/>
+
                             <div style={{
                                 backgroundColor: "lightyellow",
                                 width: "85%",

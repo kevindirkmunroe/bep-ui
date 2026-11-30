@@ -1,6 +1,6 @@
 .completion-log {
     width: 100%;
-    max-width: 900px;
+    padding: 12px;
     margin: 0 auto;
     box-sizing: border-box;
 }
