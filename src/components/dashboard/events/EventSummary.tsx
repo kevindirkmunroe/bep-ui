@@ -286,7 +286,7 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                 {/* New or Active + In Progress */}
                 <div style={{display: "flex", flexDirection: "column"}}>
 
-                    {!isExpired && status !== 'not_started' && isPartiallyLive(event) && (
+                    {!isExpired && status !== 'not_started' && isPartiallyLive(event) && event.promote_selection !== null && (
                         <button
                             title={"View Submitted Event"}
                             className={"btn btn-secondary"}
@@ -301,15 +301,15 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                         </button>
                     )}
                     {!isExpired && status !== 'submitted' && event.promote_selection === 'PRO' && (
-                        <div style={{fontSize:"12px"}}>PRO:&nbsp;<i>{unpublishedEvents}&nbsp;Remaining</i></div>
+                        <div style={{fontSize:"12px"}}>PRO:&nbsp;<i>{unpublishedEvents}&nbsp;Remaining </i></div>
                         )
                     }
-                    {!isExpired && status !== 'submitted' && event.promote_selection === 'DIY' && (
+                    {!isExpired && status !== 'submitted' && event.promote_selection !== 'PRO' && (
                         <button
                             title={event.is_locked? "Promote this Event to all Platforms" : "Start Event Promotion process"}
                             className={event.is_locked ? "btn btn-secondary-greater" : "btn btn-primary-lesser-alt"}
                             onClick={() => onPromote? onPromote(event) : null}
-                            style={{marginLeft: "20", fontSize: "14px", marginBottom: "4px", marginTop: "4px"}} >
+                            style={{marginLeft: "20", fontSize: "14px", marginBottom: "4px", marginTop: "4px", minWidth: "138px"}} >
                             {event.is_locked ? (
                                 <img src={"/icons8-share-48.png"} style={{
                                     width: "18px",

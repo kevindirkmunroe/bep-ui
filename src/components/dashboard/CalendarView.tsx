@@ -206,7 +206,7 @@ export default function CalendarView() {
                         </button>
                         <>
 
-                            {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'not_started' && isPartiallyLive(event) && (
+                            {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'not_started' && isPartiallyLive(event) && event.promote_selection !== null && (
                                 <button
                                     title={"View Submitted Event"}
                                     className={"btn btn-secondary"}
@@ -219,7 +219,7 @@ export default function CalendarView() {
                                     <div style={{fontSize:"12px"}}>PRO:&nbsp;<i>{unpublishedEvents(event)}&nbsp;Remaining</i></div>
                                 )
                             }
-                            {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'submitted' && event.promote_selection === 'DIY' && (
+                            {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'submitted' && event.promote_selection !== 'PRO' && (
                                 <button
                                     title={event.is_locked? "Promote this Event to all Platforms" : "Start Event Promotion process"}
                                     className={event.is_locked ? "btn btn-secondary-greater" : "btn btn-primary-lesser-alt"}
