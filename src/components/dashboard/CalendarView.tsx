@@ -216,7 +216,7 @@ export default function CalendarView() {
                                 </button>
                             )}
                             {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'submitted' && event.promote_selection === 'PRO' && (
-                                    <div style={{fontSize:"12px"}}>Remaining Sites:<i>&nbsp;{unpublishedEvents(event)}</i></div>
+                                    <div style={{fontSize:"12px"}}>PRO:&nbsp;<i>{unpublishedEvents(event)}&nbsp;Remaining</i></div>
                                 )
                             }
                             {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'submitted' && event.promote_selection === 'DIY' && (

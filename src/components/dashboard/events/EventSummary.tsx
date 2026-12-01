@@ -301,7 +301,7 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                         </button>
                     )}
                     {!isExpired && status !== 'submitted' && event.promote_selection === 'PRO' && (
-                        <div style={{fontSize:"12px"}}>Remaining Sites:<i>&nbsp;{unpublishedEvents}</i></div>
+                        <div style={{fontSize:"12px"}}>PRO:&nbsp;<i>{unpublishedEvents}&nbsp;Remaining</i></div>
                         )
                     }
                     {!isExpired && status !== 'submitted' && event.promote_selection === 'DIY' && (
