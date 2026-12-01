@@ -153,6 +153,9 @@ export default function CalendarView() {
         }
     };
 
+    const unpublishedEvents = (evt) => evt.platforms.reduce((acc, p) => (p.status !== 'submitted'  ? acc + 1 : acc), 0);
+    const liveEvents = (evt) => evt.platforms.reduce((acc, p) => ((p.status === 'submitted' && p.platform !== 'airhorn_calendar') ? acc + 1 : acc), 0);
+
     const cells = [];
 
     for (let i = 0; i < firstDay; i++) {
@@ -202,7 +205,21 @@ export default function CalendarView() {
                         }).toLowerCase()}
                         </button>
                         <>
-                            {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'submitted' && (
+
+                            {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'not_started' && isPartiallyLive(event) && (
+                                <button
+                                    title={"View Submitted Event"}
+                                    className={"btn btn-secondary"}
+                                    onClick={() => handleViewEventStatus(event)}
+                                    style={{fontSize: "12px", paddingLeft: "10px", paddingRight: "10px",  marginBottom: "3px"}} >
+                                    View Live {liveEvents(event) > 0 ? <i>({liveEvents(event)})</i> : "(default)"}
+                                </button>
+                            )}
+                            {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'submitted' && event.promote_selection === 'PRO' && (
+                                    <div style={{fontSize:"12px"}}>Remaining Sites:<i>&nbsp;{unpublishedEvents(event)}</i></div>
+                                )
+                            }
+                            {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'submitted' && event.promote_selection === 'DIY' && (
                                 <button
                                     title={event.is_locked? "Promote this Event to all Platforms" : "Start Event Promotion process"}
                                     className={event.is_locked ? "btn btn-secondary-greater" : "btn btn-primary-lesser-alt"}
@@ -219,17 +236,7 @@ export default function CalendarView() {
                                             height: "16px"
                                         }}/>)
                                     }
-                                    <b>{event.is_locked ? `Publish` : `Activate...`}</b>
-                                </button>
-                            )}
-
-                            {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'not_started' && isPartiallyLive(event) && (
-                                <button
-                                    title={"View Submitted Event"}
-                                    className={"btn btn-secondary"}
-                                    onClick={() => handleViewEventStatus(event)}
-                                    style={{fontSize: "12px", paddingLeft: "10px", paddingRight: "10px",  marginBottom: "3px"}} >
-                                    View Live ({event.platforms.reduce((acc, p) => (p.status === 'submitted' ? acc + 1 : acc), 0)})
+                                    <b>{event.is_locked ? `Publish (${unpublishedEvents(event)})` : `Activate...`}</b>
                                 </button>
                             )}
                         </>

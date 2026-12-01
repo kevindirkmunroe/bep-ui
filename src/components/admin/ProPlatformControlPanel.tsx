@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from "react";
-import "./proDashboard.css";
+import "./proPlatformControlPanel.css";
 import {getPlatformFromUrl} from "../dashboard/events/platforms/platformUrls";
 import {api} from "../../utils/api";
 import {
@@ -94,6 +94,7 @@ export default function ProPlatformControlPanel({event, onMarkAndClose, onClose}
                     FormPopulationManager.fillForm(event, platforms[platformIndex + 1]);
                 }
                 setPlatformIndex(platformIndex + 1);
+                setState("submitted"); // Reset to default for next platform
             }
         }catch(error){
             console.error(`[ProPlatfromControlPanel] Error updating platform ${platforms[platformIndex].platform}`, error);
@@ -117,6 +118,7 @@ export default function ProPlatformControlPanel({event, onMarkAndClose, onClose}
             closePlatformPopupWindows();
             setPublishedUrl("");
             setPlatformIndex(platformIndex + 1);
+            setState("submitted"); // Reset to default for next platform
         }
     };
 
@@ -124,6 +126,7 @@ export default function ProPlatformControlPanel({event, onMarkAndClose, onClose}
         closePlatformPopupWindows();
         setPublishedUrl("");
         setPlatformIndex(0);
+        setState("submitted"); // Reset to default for next platform
     };
 
     const handleView = () => {
@@ -131,6 +134,16 @@ export default function ProPlatformControlPanel({event, onMarkAndClose, onClose}
             FormPopulationManager.fillForm(event, platforms[platformIndex]);
         }
     };
+
+    const handleFormLoaded = (event: Event) => {
+        const { url } = event;
+        console.log(`[ProPlatformControlPanel] got URL=${url}`);
+    }
+
+    window.addEventListener(
+        "FORM_LOADED",
+        handleFormLoaded
+    );
 
     return (
         <div className="pro-dashboard-panel" style={{

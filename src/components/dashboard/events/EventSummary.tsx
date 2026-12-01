@@ -188,6 +188,8 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
         setShowExpandedMenu(!showExpandedMenu);
     };
 
+    const liveEvents = event.platforms.reduce((acc, p) => ((p.status === 'submitted' && p.platform !== 'airhorn_calendar') ? acc + 1 : acc), 0);
+    const unpublishedEvents = event.platforms.reduce((acc, p) => (p.status !== 'submitted'  ? acc + 1 : acc), 0);
     return (
         <div className={showAsHeader ? "event-header-style" : "event-list-style"}>
             <div
@@ -236,7 +238,7 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                     </div>
 
                     {/* Column 3: title */}
-                    <div onClick={() => handleListedEventClicked()} style={{fontSize: "14px", fontFamily: "Arial, sans-serif"}} className="event-summary-title">
+                    <div onClick={() => handleListedEventClicked()} style={{fontSize: "15px", fontFamily: "Arial, sans-serif"}} className="event-summary-title">
                         {event.title}
                     </div>
 
@@ -283,27 +285,6 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
 
                 {/* New or Active + In Progress */}
                 <div style={{display: "flex", flexDirection: "column"}}>
-                    {!isExpired && status !== 'submitted' && (
-                        <button
-                            title={event.is_locked? "Promote this Event to all Platforms" : "Start Event Promotion process"}
-                            className={event.is_locked ? "btn btn-secondary-greater" : "btn btn-primary-lesser-alt"}
-                            onClick={() => onPromote? onPromote(event) : null}
-                            style={{marginLeft: "20", fontSize: "14px", marginBottom: "4px"}} >
-                            {event.is_locked ? (
-                                <img src={"/icons8-share-48.png"} style={{
-                                    width: "18px",
-                                    height: "18px"
-                                }}/>
-                            ) : (
-                                <img src={"/icons8-lightning-64-white.png"} style={{
-                                width: "18px",
-                                height: "18px"
-                                }}/>)
-                            }
-                            <b>{event.is_locked ?
-                                `Publish (${event.platforms.reduce((acc, p) => (p.status !== 'submitted'  ? acc + 1 : acc), 0)})` : `Activate...`}</b>
-                        </button>
-                    )}
 
                     {!isExpired && status !== 'not_started' && isPartiallyLive(event) && (
                         <button
@@ -316,9 +297,35 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                                 height: "14px"
                             }}/>
                             {/* View Live */}
-                            View Live <i>({event.platforms.reduce((acc, p) => ((p.status === 'submitted' && p.platform !== 'airhorn_calendar') ? acc + 1 : acc), 0)})</i>
+                            View Live {liveEvents > 0 ? <i>({liveEvents})</i> : "(default)"}
                         </button>
                     )}
+                    {!isExpired && status !== 'submitted' && event.promote_selection === 'PRO' && (
+                        <div style={{fontSize:"12px"}}>Remaining Sites:<i>&nbsp;{unpublishedEvents}</i></div>
+                        )
+                    }
+                    {!isExpired && status !== 'submitted' && event.promote_selection === 'DIY' && (
+                        <button
+                            title={event.is_locked? "Promote this Event to all Platforms" : "Start Event Promotion process"}
+                            className={event.is_locked ? "btn btn-secondary-greater" : "btn btn-primary-lesser-alt"}
+                            onClick={() => onPromote? onPromote(event) : null}
+                            style={{marginLeft: "20", fontSize: "14px", marginBottom: "4px", marginTop: "4px"}} >
+                            {event.is_locked ? (
+                                <img src={"/icons8-share-48.png"} style={{
+                                    width: "18px",
+                                    height: "18px"
+                                }}/>
+                            ) : (
+                                <img src={"/icons8-lightning-64-white.png"} style={{
+                                width: "18px",
+                                height: "18px"
+                                }}/>)
+                            }
+                            <b>{event.is_locked ?
+                                `Publish (${unpublishedEvents})` : `Activate...`}</b>
+                        </button>
+                    )}
+
                 </div>
 
                 {/* Begin Extras Menu */}
