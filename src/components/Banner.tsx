@@ -99,6 +99,11 @@ export function Banner() {
                         </div>
                     )}
 
+                    <div>
+                        <a className="banner-button" style={{...userInfoStyle, cursor: "pointer", marginRight: "10px"}}
+                           href="https://calendar.airhorn.events"
+                           target="_blank" rel="noopener noreferrer">Live Calendar ↗</a>
+                    </div>
                     {user?.firstName && (
                         <div style={{fontSize: "16px", fontWeight: "400"}}>
                             <img
@@ -108,8 +113,8 @@ export function Banner() {
                             {user.company && ` | ${user.company}`}
                         </div>
                     )}
-                    <div className="banner-button" style={{marginLeft: '28px', marginRight: '32px', fontSize: "16px", cursor: "pointer"}}>
-                        <p onClick={handleLogout}>Logout</p>
+                    <div className="banner-button" style={{marginLeft: '6px', marginRight: '32px', fontSize: "16px", cursor: "pointer"}}>
+                        <p onClick={handleLogout}>|&nbsp;&nbsp;Logout</p>
                     </div>
                     <div className="banner-button" style={{marginLeft: '10px', fontSize: "16px" , cursor: "pointer"}}
                          data-tooltip-id="my-tooltip"
