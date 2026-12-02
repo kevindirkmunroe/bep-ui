@@ -85,7 +85,7 @@ export function Banner() {
                 />
             )}
             {user && (
-                <div style={{display: "flex", alignItems: "right", marginRight: "50px", marginTop: "16px"}}>
+                <div style={{display: "flex", alignItems: "right", marginRight: "50px", marginTop: "16px", padding: "6px"}}>
                     {user?.firstName && (
                         <div className="banner-button" style={{...userInfoStyle, cursor: "pointer"}}
                              data-tooltip-id="my-tooltip"
