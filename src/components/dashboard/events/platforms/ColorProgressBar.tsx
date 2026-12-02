@@ -1,7 +1,11 @@
 import {interpolateThreeColors} from "./colorTransformations";
 import {PlatformData} from "./platformTypes.interface";
 
-export function ColorProgressBar({platforms}  : {platforms :PlatformData[]}) {
+type ColorProgressBarProps = {
+    platforms:  PlatformData[];
+    isFullView: boolean;
+}
+export function ColorProgressBar({platforms, isFullView = true}  : ColorProgressBarProps) {
 
     const startColor = "#FF0000";  // Red
     const middleColor =    "#FFFF00";  // Yellow
@@ -35,10 +39,12 @@ export function ColorProgressBar({platforms}  : {platforms :PlatformData[]}) {
 
     return (
         <>
-            <div style={{padding: "2px", fontSize: "15px"}}><b>Platforms:</b>&nbsp;{Math.ceil((stepCount / totalSteps) * 100)}%&nbsp;{getStatusEmoji(stepCount, totalSteps)}</div>
+            { isFullView && (
+                <div style={{padding: "2px", fontSize: "15px"}}><b>Platforms:</b>&nbsp;{Math.ceil((stepCount / totalSteps) * 100)}%&nbsp;{getStatusEmoji(stepCount, totalSteps)}</div>
+            )}
             <div style={{
-                width: "100%",
-                height: "32px",
+                width: isFullView ? "100%" : "98%",
+                height: isFullView? "32px" : "10px",
                 fontSize: "15px",
                 backgroundColor: "#e0e0e0",
                 borderRadius: "8px",

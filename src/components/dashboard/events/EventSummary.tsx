@@ -10,6 +10,7 @@ import { createPortal } from "react-dom";
 import './eventSummary.css';
 import {formatDateLocal, formatDateTimeLocal, isOlderThanToday} from "../../../utils/DateTime";
 import {EventColors} from "../EventColors";
+import {ColorProgressBar} from "./platforms/ColorProgressBar";
 
 const overlayStyle = {
     position: "fixed" as const,
@@ -288,21 +289,26 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
 
                     {!isExpired && status !== 'not_started' && isPartiallyLive(event) &&
                         event.promote_selection !== "NO_SELECTION" && event.promote_selection !== null && (
-                        <button
-                            title={"View Submitted Event"}
-                            className={"btn btn-secondary"}
-                            onClick={() => onViewEventStatus? onViewEventStatus(event) : null}
-                            style={{fontSize: "13px", width: "140px", paddingTop: "7px", paddingBottom: "7px"}} >
-                            <img src={"/noun_ResearchPaper_3678033_@700.png"} style={{
-                                width: "14px",
-                                height: "14px"
-                            }}/>
-                            {/* View Live */}
-                            View Live {liveEvents > 0 ? <i>({liveEvents})</i> : ""}
-                        </button>
+                        <>
+                            <button
+                                title={"View Submitted Event"}
+                                className={"btn btn-secondary"}
+                                onClick={() => onViewEventStatus? onViewEventStatus(event) : null}
+                                style={{fontSize: "13px", width: "140px", paddingTop: "7px", paddingBottom: "7px"}} >
+                                <img src={"/noun_ResearchPaper_3678033_@700.png"} style={{
+                                    width: "14px",
+                                    height: "14px"
+                                }}/>
+                                {/* View Live */}
+                                View Live {liveEvents > 0 ? <i>({liveEvents})</i> : ""}
+                            </button>
+                            <div style={{padding:"2px", marginLeft: "2px"}}>
+                                <ColorProgressBar platforms={event.platforms} isFullView={false}/>
+                            </div>
+                        </>
                     )}
                     {!isExpired && status !== 'submitted' && event.promote_selection === 'PRO' && (
-                        <div style={{fontSize:"12px"}}>PRO:&nbsp;<i>{unpublishedEvents}&nbsp;Remaining </i></div>
+                        <div style={{fontSize:"12px"}}><i>{unpublishedEvents}&nbsp;Remaining </i></div>
                         )
                     }
                     {!isExpired && status !== 'submitted' && event.promote_selection !== 'PRO' && (

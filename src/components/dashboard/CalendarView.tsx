@@ -8,6 +8,7 @@ import {isOlderThanToday} from "../../utils/DateTime";
 import {useUser} from "../../UserContext";
 import {useNavigate} from "react-router-dom";
 import {EventColors} from "./EventColors";
+import {ColorProgressBar} from "./events/platforms/ColorProgressBar";
 
 interface Event {
     event_id: number;
@@ -208,16 +209,19 @@ export default function CalendarView() {
 
                             {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'not_started' && isPartiallyLive(event) &&
                                  (event.promote_selection !== "NO_SELECTION" && event.promote_selection !== null &&
-                                <button
+                                     <div style={{padding:"2px", marginLeft: "2px"}}>
+                                     <button
                                     title={"View Submitted Event"}
                                     className={"btn btn-secondary"}
                                     onClick={() => handleViewEventStatus(event)}
                                     style={{fontSize: "12px", paddingLeft: "10px", paddingRight: "10px",  marginBottom: "3px"}} >
-                                    View Live [{event.promote_selection}]{liveEvents(event) > 0 ? <i>({liveEvents(event)})</i> : ""}
+                                    View Live {liveEvents(event) > 0 ? <i>({liveEvents(event)})</i> : ""}
                                 </button>
-                            )}
+                                <ColorProgressBar platforms={event.platforms} isFullView={false}/>
+                                     </div>
+                        )}
                             {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'submitted' && event.promote_selection === 'PRO' && (
-                                    <div style={{fontSize:"12px"}}>PRO:&nbsp;<i>{unpublishedEvents(event)}&nbsp;Remaining</i></div>
+                                    <div style={{fontSize:"12px"}}><i>{unpublishedEvents(event)}&nbsp;Remaining</i></div>
                                 )
                             }
                             {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'submitted' && event.promote_selection !== 'PRO' && (
