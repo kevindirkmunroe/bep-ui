@@ -286,7 +286,8 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                 {/* New or Active + In Progress */}
                 <div style={{display: "flex", flexDirection: "column"}}>
 
-                    {!isExpired && status !== 'not_started' && isPartiallyLive(event) && event.promote_selection !== null && (
+                    {!isExpired && status !== 'not_started' && isPartiallyLive(event) &&
+                        event.promote_selection !== "NO_SELECTION" && event.promote_selection !== null && (
                         <button
                             title={"View Submitted Event"}
                             className={"btn btn-secondary"}
@@ -297,7 +298,7 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                                 height: "14px"
                             }}/>
                             {/* View Live */}
-                            View Live {liveEvents > 0 ? <i>({liveEvents})</i> : "(default)"}
+                            View Live {liveEvents > 0 ? <i>({liveEvents})</i> : ""}
                         </button>
                     )}
                     {!isExpired && status !== 'submitted' && event.promote_selection === 'PRO' && (

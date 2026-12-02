@@ -206,13 +206,14 @@ export default function CalendarView() {
                         </button>
                         <>
 
-                            {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'not_started' && isPartiallyLive(event) && event.promote_selection !== null && (
+                            {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'not_started' && isPartiallyLive(event) &&
+                                 (event.promote_selection !== "NO_SELECTION" && event.promote_selection !== null &&
                                 <button
                                     title={"View Submitted Event"}
                                     className={"btn btn-secondary"}
                                     onClick={() => handleViewEventStatus(event)}
                                     style={{fontSize: "12px", paddingLeft: "10px", paddingRight: "10px",  marginBottom: "3px"}} >
-                                    View Live {liveEvents(event) > 0 ? <i>({liveEvents(event)})</i> : "(default)"}
+                                    View Live [{event.promote_selection}]{liveEvents(event) > 0 ? <i>({liveEvents(event)})</i> : ""}
                                 </button>
                             )}
                             {!getIsExpired(event) && getEventStatusFromPlatforms(event) !== 'submitted' && event.promote_selection === 'PRO' && (
