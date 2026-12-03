@@ -1,7 +1,8 @@
 import {EventDetail} from "../eventDetailTypes.interface";
 
 export type Platform = "funcheapsf" | "visitoakland" | "sfstation" | "indybay" | "dothebay" |
-                        "sfweekly" | "eastbaymagazine" | "eastbaytimes" | "patch" | "metrosiliconvalley"
+                        "sfweekly" | "eastbaymagazine" | "eastbaytimes" | "patch" | "metrosiliconvalley" |
+                        "bayarearegistry"
 
 export type PlatformStatus =
     | "not_started"
@@ -39,7 +40,8 @@ export const PLATFORM_ICONS = {
     "eastbaytimes": "/east-bay-times.png",
     "patch": "/patch.png",
     "metrosiliconvalley" : "/metro-silicon-valley.png",
-    "airhorn_calendar": "/airhorn.events.png"
+    "airhorn_calendar": "/airhorn.events.png",
+    "bayarearegistry": "/bay-area-registry-logo.png"
 }
 
 export const PRINTABLE_PLATFORM = {
@@ -53,7 +55,8 @@ export const PRINTABLE_PLATFORM = {
     "eastbaytimes": "East Bay Times",
     "patch": "Patch",
     "metrosiliconvalley": "Metro Silicon Valley",
-    "airhorn_calendar": "Airhorn Calendar (default)"
+    "airhorn_calendar": "Airhorn Calendar (default)",
+    "bayarearegistry": "Bay Area Registry"
 }
 
 export const REQUIRED_AUTH_PLATFORMS: Platform[] = ["sfstation", "eastbaymagazine", "eastbaytimes", "patch", "metrosiliconvalley"]

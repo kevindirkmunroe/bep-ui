@@ -7,7 +7,8 @@ import {
     PayloadTransformation,
     SFStationPayload,
     SFWeeklyPayload,
-    VisitOaklandPayload
+    VisitOaklandPayload,
+    BayAreaRegistryPayload
 } from "./payloadTypes.interface";
 import {api} from "../../../../utils/api";
 import {parseAddress} from "../../../../utils/Address";
@@ -138,6 +139,21 @@ const sfweeklyTransformation: PayloadTransformation = async (event, platform) : 
     };
 }
 
+// TODO: BayAreaRegistry is done by hand, these might as well be dummy values
+const bayAreaRegistryTransformation: PayloadTransformation = async (event, platform) : Promise<SFWeeklyPayload> => {
+    return {
+        name: event.name,
+        email: event.email,
+        title: event.title,
+        description: event.description,
+        date: event.start_datetime,
+        short_description: "",
+        event_type: "",
+        location: event.location_name,
+        region: ""
+    };
+}
+
 const visitOaklandTransformation: PayloadTransformation = async (event, platform) : Promise<VisitOaklandPayload> => {
     const zip: string = event.zip || '';
     let region = zipToVisitOaklandDistrict(zip);
@@ -184,5 +200,6 @@ export const PAYLOAD_TRANSFORMATIONS : PayloadTransformationMap = {
     eastbaymagazine: citySparkTransformation,
     eastbaytimes: citySparkTransformation,
     metrosiliconvalley: citySparkTransformation,
-    patch: patchTransformation
+    patch: patchTransformation,
+    bayarearegistry: bayAreaRegistryTransformation
 }

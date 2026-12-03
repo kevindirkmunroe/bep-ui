@@ -61,6 +61,7 @@ export function WelcomePage() {
                         justifyContent: "center",
                         alignItems: "center"
                     }}>
+                        <img style={{borderRadius: "5px", transform: "scale(0.6)", width: "200px", height: "64px"}} src={"/bay-area-registry-logo.png"}/>
                         <img style={{borderRadius: "5px", transform: "scale(0.6)", width: "200px", height: "64px"}} src={"/east-bay-magazine.png"}/>
                         <img style={{borderRadius: "5px",transform: "scale(0.6)"}} src={"/funcheapsf.jpg"}/>
                         <img style={{borderRadius: "5px",transform: "scale(0.6)", width: "200px", height: "64px"}} src={"/patch.png"}/>

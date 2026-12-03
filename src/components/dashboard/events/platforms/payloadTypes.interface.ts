@@ -57,6 +57,12 @@ export interface SFStationPayload extends BaseEventPayload {
     category?: string;
 }
 
+export interface BayAreaRegistryPayload extends BaseEventPayload {
+    title: string;
+    category: string;
+    location: string;
+}
+
 export interface PatchPayload extends BaseEventPayload {
     link?: string;
 }
