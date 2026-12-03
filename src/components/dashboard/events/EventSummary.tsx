@@ -69,6 +69,7 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
     const [imgSrc, setImgSrc] = useState("/icons8-delete-30.png");
     const [showMoreActions, setShowMoreActions] = useState(false);
     const [expanded, setExpanded] = useState(false);
+    const [hiddenFromCalendar, setHiddenFromCalendar] = useState(event.hidden_from_calendar);
 
     const handleClone = async () => {
         await api.post(`/events/${event.event_id}/clone`);
@@ -120,6 +121,12 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                 />
             </a>
         );
+    }
+
+    const handleToggleVisibility = async () => {
+        const newState = !hiddenFromCalendar;
+        const result = await api.patch(`/events/${event.event_id}/calendar-visibility`, {timestamp: new Date().toString(), isHiddenFromCalendar: newState});
+        setHiddenFromCalendar(newState);
     }
 
     const handleListedEventClicked = () => {
@@ -239,8 +246,11 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                     </div>
 
                     {/* Column 3: title */}
-                    <div onClick={() => handleListedEventClicked()} style={{fontSize: "15px", fontFamily: "Arial, sans-serif"}} className="event-summary-title">
-                        {event.title}
+                    <div onClick={() => handleListedEventClicked()} style={{display: "flex", flexDirection: "row", fontSize: "15px", fontFamily: "Arial, sans-serif"}} className="event-summary-title">
+                        { hiddenFromCalendar && ( <img src={"/icons8-hide-24-red.png"}
+                             style={{width: "18px", height: "18px", paddingRight:"2px"}}/>
+                        )}
+                        <div>{event.title}</div>
                     </div>
 
                     {/* Column 4: toggle */}
@@ -420,6 +430,19 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                                             Clone
                                         </button>
                                     }
+                                    <div style={{borderTop:"1px solid lightgray"}}/>
+                                    { event.is_locked && !isExpired && (
+                                            <button className="btn btn-secondary"
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        handleToggleVisibility();
+                                                    }}
+                                            >
+                                                <img src={hiddenFromCalendar ? "/icons8-eye-48.png" : "/icons8-hide-24.png"} style={{width: "18px", height: "18px"}}/>
+                                                {hiddenFromCalendar ? 'Show In' : 'Hide From'}&nbsp; Calendar
+                                            </button>
+                                    )}
+
                                     {
                                         <button
                                             className="btn btn-danger"

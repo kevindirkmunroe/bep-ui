@@ -72,7 +72,7 @@ export default function LoginPage() {
                 setDialog({
                     type: "error",
                     title: "Login",
-                    message: "Invalid credentials"
+                    message: "Invalid credentials or Server Not Available"
                 });
             }
         }

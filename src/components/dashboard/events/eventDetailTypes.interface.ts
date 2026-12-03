@@ -25,6 +25,7 @@ export interface EventDetail {
     imported_from: string | null;
     date_fields: DateFields;
     is_locked: boolean;
+    hidden_from_calendar: boolean;
 }
 
 export interface FacebookEventDetail extends Omit<EventDetail, 'event_id' | 'platforms' | 'date_fields'> {
