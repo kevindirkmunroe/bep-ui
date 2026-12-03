@@ -168,7 +168,9 @@ export default function PromoteDashboard() {
                     </div>
 
                     <div style={{display: "flex", flexDirection: "row"}}>
-                        <DashboardTabs/>
+                        <div className="dashboard-sidebar-wrapper">
+                            <DashboardTabs/>
+                        </div>
                         <div style={{display: "flex", flexDirection: "column", marginTop: "10px"}}>
                             <div style={{display: "flex", flexDirection: "row", alignItems: "right"}}>
                                 <div style={{flex: "0 0 80%"}}>

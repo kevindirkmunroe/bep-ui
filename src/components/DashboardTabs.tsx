@@ -16,7 +16,8 @@ export default function DashboardTabs() {
                 className="dashboard-tab"
             >
                 <img alt={"wtf"} style={{fontSize: "15px", width: "20px", height: "20px"}}
-                     src={"/icons8-home-48-black.png"}/><br/><div style={{fontSize:"15px"}}>Home</div>
+                     src={"/icons8-home-48-black.png"}/><br/>
+                <span className="dashboard-tab-label" style={{fontSize:"15px"}}>Home</span>
             </NavLink>
 
             <NavLink
@@ -25,7 +26,7 @@ export default function DashboardTabs() {
             >
                 <img alt={"wtf"} style={{fontSize: "15px", width: "20px", height: "20px"}}
                      src={"/icons8-history-48.png"}/><br/>
-                <div style={{fontSize: "15px"}}>History</div>
+                <span className="dashboard-tab-label" style={{fontSize: "15px"}}>History</span>
             </NavLink>
             <NavLink
                 to={`/dashboard/${userId}/favorites`}
@@ -33,7 +34,7 @@ export default function DashboardTabs() {
             >
                 <img alt={"wtf"} style={{fontSize: "15px", width: "24px", height: "24px"}}
                      src={"/icons8-star-48-black.png"}/><br/>
-                <div style={{fontSize: "15px"}}>Settings</div>
+                <span className="dashboard-tab-label" style={{fontSize: "15px"}}>Settings</span>
             </NavLink>
         </div>
     );

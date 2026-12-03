@@ -75,7 +75,9 @@ export default function PromoteCompleteDashboard(){
                         </div>
                     </div>
                     <div style={{display: "flex", flexDirection: "row"}}>
-                        <DashboardTabs/>
+                        <div className="dashboard-sidebar-wrapper">
+                            <DashboardTabs/>
+                        </div>
 
                         <div style={{display: "flex", flexDirection: "column"}}>
                             <div style={{display: "flex", flexDirection: "column", marginTop: "10px"}}>

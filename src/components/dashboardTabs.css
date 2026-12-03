@@ -11,20 +11,50 @@
     margin-top: 8px;
     margin-left: 6px;
     margin-right: 4px;
-    border-bottom: 1px solid #ddd;
     margin-bottom: 16px;
+
+    border-bottom: 1px solid #ddd;
     background-color: whitesmoke;
     border-radius: 8px;
+
+    /* Collapsible sidebar */
+    width: 56px;
+    flex-shrink: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: width 0.25s ease-in-out;
+}
+
+.dashboard-tab-bar:hover,
+.dashboard-tab-bar:focus-within {
+    width: 220px;
 }
 
 .dashboard-tab {
-    padding: 10px 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+    border-left: 2px solid transparent;
+}
 
-    text-decoration: none;
-    color: #666;
-    font-weight: 500;
+.dashboard-tab svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
 
-    border-left: 6px solid transparent;
+.dashboard-tab-label {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.dashboard-tab-bar:hover .dashboard-tab-label,
+.dashboard-tab-bar:focus-within .dashboard-tab-label {
+    opacity: 1;
+    transition-delay: 0.1s;
 }
 
 .dashboard-tab:hover {
@@ -38,4 +68,23 @@
 
 .dashboard-tab-content {
     width: 100%;
+}
+
+.dashboard-sidebar-wrapper {
+    position: relative;
+    width: 66px;
+    flex-shrink: 0;
+}
+
+.dashboard-tab-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.dashboard-tab-bar:hover,
+.dashboard-tab-bar:focus-within {
+    width: 220px;
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.12);
 }

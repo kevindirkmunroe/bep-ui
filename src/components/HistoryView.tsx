@@ -118,7 +118,9 @@ export default function HistoryView() {
                 </div>
                 <>
                     <div style={{display: "flex", flexDirection: "row"}}>
-                        <DashboardTabs/>
+                        <div className="dashboard-sidebar-wrapper">
+                            <DashboardTabs/>
+                        </div>
                         <Box sx={{ width: '100%', typography: 'body1',
                             display: "flex",
                             flexDirection: "column",

@@ -240,7 +240,9 @@ export default function Favorites() {
                 </div>
                 <>
                     <div style={{display: "flex", flexDirection: "row"}}>
-                        <DashboardTabs/>
+                        <div className="dashboard-sidebar-wrapper">
+                            <DashboardTabs/>
+                        </div>
                         <div className="favorites">
                             <section>
                                 <div style={{display: "flex", flexDirection: "row"}}>
