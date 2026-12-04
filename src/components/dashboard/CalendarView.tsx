@@ -91,7 +91,7 @@ export default function CalendarView() {
     };
 
     const isPartiallyLive = (event: EventDetail) => {
-        return event.platforms.filter(p => p.status === "submitted").length > 0;
+        return event.platforms.filter(p => p.platform !== 'airhorn_calendar' && p.status === "submitted").length > 0;
     }
 
     const getEventStyle = (event: EventDetail) => {
