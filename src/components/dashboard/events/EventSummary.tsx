@@ -138,7 +138,7 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
     }
 
     const isPartiallyLive = (event: EventDetail) => {
-        return event.platforms.filter(p => p.status === "submitted").length > 0;
+        return event.platforms.filter(p => p.platform !== 'airhorn_calendar' && p.status === "submitted").length > 0;
     }
 
     const getEventColor = (event: EventDetail, status: string, isExpired: boolean) => {
@@ -298,7 +298,7 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                 <div style={{display: "flex", flexDirection: "column"}}>
 
                     {!isExpired && status !== 'not_started' && isPartiallyLive(event) &&
-                        event.promote_selection !== "NO_SELECTION" && event.promote_selection !== null && (
+                        event.promote_selection !== "NO_SELECTION" && event.promote_selection !== null ? (
                         <>
                             <button
                                 title={"View Submitted Event"}
@@ -316,7 +316,11 @@ export function EventSummary({ event, reload, showRedo= false, showAsHeader=fals
                                 <ColorProgressBar platforms={event.platforms} isFullView={false}/>
                             </div>
                         </>
-                    )}
+                    ) :
+                        (
+                            !isExpired && event.is_locked && (<strong style={{fontSize: "14px", width: "150px"}}><i>Event is Not Live</i></strong>)
+                        )
+                    }
                     {!isExpired && status !== 'submitted' && event.promote_selection === 'PRO' && (
                         <div style={{fontSize:"12px"}}><i>{unpublishedEvents}&nbsp;Remaining </i></div>
                         )
