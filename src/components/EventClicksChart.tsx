@@ -11,6 +11,7 @@ import {
     Cell
 } from "recharts";
 import {api} from "../utils/api";
+import {EventDetail} from "./dashboard/events/eventDetailTypes.interface";
 
 interface EventClick {
     event_id: string;
@@ -22,7 +23,8 @@ interface EventClick {
 interface EventClicksChartProps {
     title: string;
     user_id?: string;
-    window?: string;
+    timeWindow?: string;
+    onEventSelected: (eventId: string) => void;
 }
 
 interface ChartRow extends EventClick {
@@ -54,7 +56,8 @@ const truncateLabel = (label: string, max = 32) =>
 export default function EventClicksChart({
                                              title,
                                              user_id,
-                                             window
+                                             timeWindow,
+                                             onEventSelected
                                          }: EventClicksChartProps) {
     const [data, setData] = useState<ChartRow[]>([]);
     const [loading, setLoading] = useState(true);
@@ -73,7 +76,7 @@ export default function EventClicksChart({
             let endpoint = user_id
                 ? `${API_URL}/admin/analytics/event-clicks/${encodeURIComponent(user_id)}`
                 : `${API_URL}/admin/analytics/event-clicks`;
-            endpoint = endpoint + (window? "?window=30" : "");
+            endpoint = endpoint + (timeWindow? "?window=30" : "");
 
             try {
 
@@ -195,6 +198,7 @@ export default function EventClicksChart({
                             <Cell
                                 key={event.event_id}
                                 fill="#D2492C"
+                                onClick={() => onEventSelected(event.event_id)}
                             />
                         ))}
                     </Bar>

@@ -47,6 +47,8 @@ export function Banner() {
         fontWeight: 500
     };
 
+    const bannerUrl = import.meta.env.VITE_CALENDAR_URL;
+
     return (
         <>
         <div style={{
@@ -101,7 +103,7 @@ export function Banner() {
 
                     <div>
                         <a className="banner-button" style={{...userInfoStyle, cursor: "pointer", marginRight: "10px"}}
-                           href="https://calendar.airhorn.events"
+                           href={bannerUrl}
                            target="_blank" rel="noopener noreferrer">Live Calendar ↗</a>
                     </div>
                     {user?.firstName && (

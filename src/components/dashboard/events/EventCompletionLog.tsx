@@ -9,11 +9,10 @@ import EventDetailView from "../EventDetailView";
 
 interface EventCompletionLogProps {
     event: EventDetail;
-    handleRefresh: () => Promise<void>;
+    handleRefresh?: () => Promise<void> | undefined;
 }
 
 export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogProps) {
-
     const [showEventDetailForm, setShowEventDetailForm] = useState(false);
     const [submittedEvent, setSubmittedEvent] = useState<EventDetail | null>(null);
     const loadSubmittedEvents = async () => {
@@ -79,8 +78,8 @@ export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogP
                         <strong style={{fontSize: "18px", fontWeight: "600"}}><b>{event.title}</b></strong>
                         <p style={{fontSize: "14px"}}>{event.event_id}</p>
                     </div>
-                    <div style={{marginLeft: "80px"}}/>
-                    <div style={{alignContent: "right", justifyContent: "flex-end", display: "flex", flexDirection: "row"}}>
+                    <div style={{flex: 1}}/>
+                    <div style={{display: "flex", flexDirection: "row"}}>
                         <button className="btn btn-secondary"
                                 style={{margin: "8px"}}
                                 onClick={(e) => {
@@ -89,15 +88,19 @@ export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogP
                                 }}
                         >
                             <img src={"/icons8-preview-48-coral.png"} style={{width: "24px", height: "24px"}}/>
-                            View
+                            View Detail
                         </button>
-                        <button
-                            style={{margin: "8px"}}
-                            onClick={handleRefresh}
-                            className={"btn btn-secondary"}>
-                            <img alt="Refresh" src={"/icons8-refresh-30.png"} style={{width: "24px", height: "24px"}}/>
-                            Refresh Status
-                        </button>
+                        { handleRefresh &&
+                            (
+                                <button
+                                    style={{margin: "8px"}}
+                                    onClick={handleRefresh}
+                                    className={"btn btn-secondary"}>
+                                    <img alt="Refresh" src={"/icons8-refresh-30.png"} style={{width: "24px", height: "24px"}}/>
+                                    Refresh Status
+                                </button>
+                            )
+                        }
                     </div>
                 </div>
             </div>

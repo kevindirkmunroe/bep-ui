@@ -71,6 +71,27 @@ export default function HistoryView() {
         }
     };
 
+    const getEvent = async (eventId: string)  => {
+        try {
+            const result = await api.get(`/events/${eventId}`);
+            return result.data;
+        }catch(err){
+            console.log(`[HistoryView] error getting event:  ${err}`);
+        }
+    }
+
+    const [topClickedEvent, setTopClickedEvent] = useState<EventDetail | null>(null);
+    const [topClickedEventTotal, setTopClickedEventTotal] = useState<EventDetail | null>(null);
+
+    const onEventSelected = async (eventId: string) => {
+        const result = await getEvent(eventId);
+        setTopClickedEvent(result);
+    }
+    const onEventSelectedTotal = async (eventId: string) => {
+        const result = await getEvent(eventId);
+        setTopClickedEventTotal(result);
+    }
+
     useEffect(() => {
         if (!userId) return;
         loadEvents();
@@ -206,9 +227,28 @@ export default function HistoryView() {
 
                                             <h4 style={{padding: "6px", backgroundColor: "#E5E5E5", alignItems: "left"}}>Event
                                                 Performance</h4>
-                                            <div style={{display: "flex", flexDirection: "row"}}>
-                                                <EventClicksChart title={"Top 10 Clicked Events (Last 30 Days)"} user_id={userId} window={"30 days"}/>
-                                                <EventClicksChart title={"Top 10 Clicked Events (All Time)"} user_id={userId}/>
+                                            <div style={{display: "flex", flexDirection: "column"}}>
+                                                <strong>Top 10 Clicked Events (Last 30 Days)</strong>
+                                                <div style={{display: "flex", flexDirection: "row"}}>
+                                                    <EventClicksChart title={""} user_id={userId} timeWindow={"30 days"} onEventSelected={onEventSelected}/>
+                                                    <div style={{backgroundColor: "snow", borderRadius: "6px", border: "4px solid black"}}>{topClickedEvent && (
+                                                        <>
+                                                            <button style={{marginTop: "10px"}}  className={"btn btn-secondary"} onClick={() => setTopClickedEvent(null)}>Close</button>
+                                                            <EventCompletionLog event={topClickedEvent} />
+                                                        </>
+                                                    )}</div>
+                                                </div>
+
+                                                <strong style={{marginTop: "12px"}}>Top 10 Clicked Events (All-Time)</strong>
+                                                <div style={{display: "flex", flexDirection: "row"}}>
+                                                    <EventClicksChart title={""} user_id={userId} onEventSelected={onEventSelectedTotal}/>
+                                                    <div style={{backgroundColor: "snow", borderRadius: "6px", border: "4px solid black"}}>{topClickedEventTotal && (
+                                                        <>
+                                                            <button style={{marginTop: "10px"}}   className={"btn btn-secondary"} onClick={() => setTopClickedEventTotal(null)}>Close</button>
+                                                            <EventCompletionLog event={topClickedEventTotal} />
+                                                        </>
+                                                    )}</div>
+                                                </div>
                                             </div>
 
                                             <h4 style={{backgroundColor: "#E5E5E5"}}>Platform Performance</h4>
