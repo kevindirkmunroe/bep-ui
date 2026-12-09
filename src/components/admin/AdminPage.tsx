@@ -12,6 +12,7 @@ import OrderFulfillmentPanel from "./OrderFulfillmentPanel";
 import"./adminPage.css";
 import PlatformClicksChart from "../PlatformClicksChart";
 import EventClicksChart from "../EventClicksChart";
+import EngagementAnalyticsChart from "../EngagementAnalyticsChart";
 
 interface InviteRequest {
     request_id: number;
@@ -133,12 +134,15 @@ export default function AdminPage() {
                             )}
                         </TabPanel>
                         <TabPanel value="2" tabIndex={0} >
-                            <h3 style={{backgroundColor: "#E5E5E5"}}>Platform Performance</h3>
+                            <h3 style={{backgroundColor: "#E5E5E5"}}><code>go.airhorn.events</code> Daily Clicks</h3>
+                            <EngagementAnalyticsChart/>
+                            <h3 style={{backgroundColor: "#E5E5E5"}}>3rd-Party Platform Performance</h3>
                             <div style={{display: "flex", flexDirection: "row"}}>
                                 <PlatformClicksChart title={"Clicks By Platform (Last 30 Days)"} window={30}/>
                                 <PlatformClicksChart title={"Clicks By Platform (All Time)"}/>
                             </div>
                             <h3 style={{backgroundColor: "#E5E5E5"}}>Event Performance</h3>
+                            <strong>Top 10 Events</strong>
                             <EventClicksChart/>
                         </TabPanel>
                         <TabPanel value="3" tabIndex={0}>

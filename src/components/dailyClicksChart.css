@@ -1,0 +1,8 @@
+.daily-clicks-chart {
+    width: 100%;
+    min-width: 0;
+    padding: 16px 8px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
