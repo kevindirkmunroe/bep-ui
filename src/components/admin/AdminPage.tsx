@@ -13,6 +13,7 @@ import"./adminPage.css";
 import PlatformClicksChart from "../PlatformClicksChart";
 import EventClicksChart from "../EventClicksChart";
 import EngagementAnalyticsChart from "../EngagementAnalyticsChart";
+import CalendarAnalytics from "../CalendarAnalytics";
 
 interface InviteRequest {
     request_id: number;
@@ -134,8 +135,17 @@ export default function AdminPage() {
                             )}
                         </TabPanel>
                         <TabPanel value="2" tabIndex={0} >
-                            <h3 style={{backgroundColor: "#E5E5E5"}}><code>go.airhorn.events</code> Daily Clicks</h3>
-                            <EngagementAnalyticsChart/>
+                            <div style={{display: "flex", flexDirection:"row", justifyContent: "space-evenly"}}>
+                                <div>
+                                    <h3 style={{backgroundColor: "#E5E5E5"}}><code>go.airhorn.events</code> Daily Clicks</h3>
+                                    <EngagementAnalyticsChart/>
+                                </div>
+                                <div>
+                                    <h3 style={{backgroundColor: "#E5E5E5"}}><code>calendar.airhorn.events</code> Daily Views</h3>
+                                    <CalendarAnalytics/>
+                                </div>
+                            </div>
+
                             <h3 style={{backgroundColor: "#E5E5E5"}}>3rd-Party Platform Performance</h3>
                             <div style={{display: "flex", flexDirection: "row"}}>
                                 <PlatformClicksChart title={"Clicks By Platform (Last 30 Days)"} window={30}/>
