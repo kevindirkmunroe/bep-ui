@@ -10,8 +10,7 @@ const PLATFORM_URLS: Record<Platform, string> = {
     eastbaymagazine: "https://hub.cityspark.com/Event/Submission/EastBayMagazine",
     eastbaytimes: "https://hub.cityspark.com/Event/Submission/EastBayTimes",
     patch: "https://patch.com/compose/event",
-    metrosiliconvalley: "https://hub.cityspark.com/Event/Submission/MetroSiliconValley",
-    bayarearegistry: "https://bayarearegistry.com/submit-an-event-3/"
+    metrosiliconvalley: "https://hub.cityspark.com/Event/Submission/MetroSiliconValley"
 };
 
 export function getPlatformUrl(platform: Platform){

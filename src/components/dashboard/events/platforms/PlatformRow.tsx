@@ -10,7 +10,6 @@ import {DateFields, EventDetail} from "../eventDetailTypes.interface";
 import {api} from "../../../../utils/api";
 import React, {useEffect, useState} from "react";
 import {
-    BayAreaRegistryPayload,
     CitySparkPayload,
     DoTheBayPayload,
     FunCheapPayload,
@@ -31,7 +30,6 @@ type PlatformPayload =
     | SFWeeklyPayload
     | CitySparkPayload
     | PatchPayload
-    | BayAreaRegistryPayload
     | IndyBayPayload;
 
 function buildDateFields(startDatetime: string) : DateFields {
