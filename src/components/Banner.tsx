@@ -3,9 +3,7 @@ import {Tooltip} from "react-tooltip";
 import { useUser } from "../UserContext";
 import { useNavigate } from "react-router-dom";
 import CalendarDate from "../utils/CalendarDate";
-import React, {useState} from "react";
-import Modal from "./Modal";
-import ChangePasswordForm from "./ChangePasswordForm";
+import React, {useEffect, useState} from "react";
 import {api} from "../utils/api";
 import BaseDialog, {DialogState} from "./BaseDialog";
 
@@ -13,6 +11,7 @@ export function Banner() {
     const { setUser, user } = useUser();
     const navigate = useNavigate();
     const [dialog, setDialog] = useState<DialogState>(null);
+    const [unfulfilledCount, setUnfulfilledCount] = useState<number>(0);
 
     const handleLogout = () => {
         setDialog({
@@ -48,6 +47,22 @@ export function Banner() {
     };
 
     const bannerUrl = import.meta.env.VITE_CALENDAR_URL;
+
+    useEffect(() => {
+        async function getUnfulfilledOrderCount(){
+            try{
+
+                const result = await api.get("/admin/pro-orders/count");
+                console.log(`[Banner] count=${JSON.stringify(result.data.count)}`);
+                setUnfulfilledCount(result.data.count);
+
+            }catch(err){
+                console.error(`Error getting unfulfilled error count: ${err}`);
+            }
+        }
+
+        getUnfulfilledOrderCount();
+    }, []);
 
     return (
         <>
@@ -136,9 +151,12 @@ export function Banner() {
                                 borderRadius: "10px",
                                 cursor: "pointer",
                                 marginRight: "12px",
-                                backgroundColor: "#FEF2F2"
+                                backgroundColor: "#FEF2F2",
+                                display: "flex",
+                                flexDirection: "row"
                             }}>
-                            <p style={{fontSize: "20px", fontWeight: 500}}>&nbsp;&nbsp;🔥Admin</p>
+                            <p style={{fontSize: "20px", fontWeight: 500}}>&nbsp;&nbsp;🦄&nbsp;Admin</p>
+                            <b style={{fontSize: "16px"}}><i>({unfulfilledCount})</i></b>
                         </div>
                     )}
                     <div>

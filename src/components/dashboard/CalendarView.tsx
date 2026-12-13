@@ -9,6 +9,7 @@ import {useUser} from "../../UserContext";
 import {useNavigate} from "react-router-dom";
 import {EventColors} from "./EventColors";
 import {ColorProgressBar} from "./events/platforms/ColorProgressBar";
+import {getEventColor, isPartiallyLive} from "./EventState";
 
 interface Event {
     event_id: number;
@@ -82,7 +83,6 @@ export default function CalendarView() {
 
         return [];
     }
-    const isPublishedEvent = (e: EventDetail) => getEventStatusFromPlatforms(e) === "submitted"
 
     const getIsExpired = (event: EventDetail) => {
         if (!event.start_datetime) return false;
@@ -90,27 +90,12 @@ export default function CalendarView() {
         return new Date(event.start_datetime) < new Date();
     };
 
-    const isPartiallyLive = (event: EventDetail) => {
-        return event.platforms.filter(p => p.platform !== 'airhorn_calendar' && p.status === "submitted").length > 0;
-    }
-
     const getEventStyle = (event: EventDetail) => {
-        if(isPublishedEvent(event)){
-            return {background: isOlderThanToday(event.start_datetime) ? "#8F9E8B": 'green', color: 'white'};
-        }else{
-            if(isOlderThanToday(event.start_datetime) && event.is_locked){
-                return {background: '#D19187', color: 'white'}
-            }
-            if(!event.is_locked){
-                return {background: 'white', color: 'black', border: "1px solid black"}
-            }
-            if(isPartiallyLive(event)){
-                if(isOlderThanToday(event.start_datetime)){
-                    return {background: EventColors.PUBLISHED_EXPIRED, color: "white"};
-                }
-                return {background: EventColors.PUBLISHED, color: 'white'};
-            }
-            return {background: '#D2492C', color: 'white'}
+        const status = getEventStatusFromPlatforms(event);
+        return {
+            color: !event.is_locked ? 'black' : 'white',
+            border: !event.is_locked? "1px solid black" : "none",
+            background: getEventColor(event, status, isOlderThanToday(event.start_datetime))
         }
     }
 

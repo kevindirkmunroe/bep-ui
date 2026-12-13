@@ -107,7 +107,7 @@ export default function AdminPage() {
                         aria-label="lab tabs"
                         sx={{ borderBottom: 1, borderColor: 'divider' }}
                     >
-                        <Tab label="/📦 $PRO Order$" value="1" style={{fontSize: "18px", color: "black", fontWeight: "bold"}} />
+                        <Tab label={`/📦 $PRO Order$ (${visibleOrders.length})`} value="1" style={{fontSize: "18px", color: "black", fontWeight: "bold"}} />
                         <Tab label="/📈 Metrics" value="2" style={{fontSize: "18px", color: "black", fontWeight: "bold"}} />
                         <Tab label="/✉️ Invite Requests" value="3" style={{fontSize: "18px", color: "black", fontWeight: "bold"}}/>
                     </TabList>
@@ -152,8 +152,12 @@ export default function AdminPage() {
                                 <PlatformClicksChart title={"Clicks By Platform (All Time)"}/>
                             </div>
                             <h3 style={{backgroundColor: "#E5E5E5"}}>Event Performance</h3>
-                            <strong>Top 10 Events</strong>
+                            <strong>Top 10 Events (Last 30 Days)</strong>
+                            <EventClicksChart title={""} timeWindow={"30 days"} />
+
+                            <strong>Top 10 Events (All Time)</strong>
                             <EventClicksChart/>
+
                         </TabPanel>
                         <TabPanel value="3" tabIndex={0}>
                         <table
