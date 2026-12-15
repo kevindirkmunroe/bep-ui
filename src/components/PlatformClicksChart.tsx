@@ -80,9 +80,19 @@ export default function PlatformClicksChart({title, userId, window} : PlatformCl
         return <div>No click data yet.</div>;
     }
 
+    const getTotalPlatformClicks = () => {
+        return data.reduce((sum, item) => sum + item.click_count, 0 )
+    }
+
     return (
         <div className="platform-clicks-chart">
             <strong>{title}</strong>
+            <div style={{display: "flex", flexDirection: "column", alignItems:"center", width: "100%"}}>
+                <div style={{width:"30%", padding: "4px", marginTop: "9px", marginBottom: "6px", backgroundColor: "#FFFFF0" , border: "1px solid black"}}>
+                    <div style={{padding:"4px"}}>Total:</div>
+                    <strong style={{fontSize:"40px"}}>{getTotalPlatformClicks()}</strong>
+                </div>
+            </div>
 
             <ResponsiveContainer
                 width="100%"
