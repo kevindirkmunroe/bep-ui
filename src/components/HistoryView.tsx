@@ -20,6 +20,7 @@ import {isOlderThanToday} from "../utils/DateTime";
 import BulkImportHistory from "./BulkImportHistory";
 import DashboardTabs from "./DashboardTabs";
 import {EventColors} from "./dashboard/EventColors";
+import {EventClicksSummaryChart} from "./EventClicksSummaryChart";
 
 const getEventColor = (event: EventDetail) => {
     const status = getEventStatusFromPlatforms(event);
@@ -228,9 +229,9 @@ export default function HistoryView() {
                                             <h4 style={{padding: "6px", backgroundColor: "#E5E5E5", alignItems: "left"}}>Event
                                                 Performance</h4>
                                             <div style={{display: "flex", flexDirection: "column"}}>
-                                                <strong>Top 10 Clicked Events (Last 30 Days)</strong>
+                                                <EventClicksSummaryChart title={"30-Day Summary"} user_id={userId} timeWindow={"30 days"}/>
                                                 <div style={{display: "flex", flexDirection: "row"}}>
-                                                    <EventClicksChart title={""} user_id={userId} timeWindow={"30 days"} onEventSelected={onEventSelected}/>
+                                                    <EventClicksChart title={"Top 10 Clicked Events (Last 30 Days)"} user_id={userId} timeWindow={"30 days"} onEventSelected={onEventSelected}/>
                                                     <div style={{backgroundColor: "snow", borderRadius: "6px", border: "4px solid black"}}>{topClickedEvent && (
                                                         <>
                                                             <button style={{marginTop: "10px"}}  className={"btn btn-secondary"} onClick={() => setTopClickedEvent(null)}>Close</button>
@@ -239,9 +240,9 @@ export default function HistoryView() {
                                                     )}</div>
                                                 </div>
 
-                                                <strong style={{marginTop: "12px"}}>Top 10 Clicked Events (All-Time)</strong>
+                                                <EventClicksSummaryChart title={"All-Time Summary"} user_id={userId}/>
                                                 <div style={{display: "flex", flexDirection: "row"}}>
-                                                    <EventClicksChart title={""} user_id={userId} onEventSelected={onEventSelectedTotal}/>
+                                                    <EventClicksChart title={"Top 10 Clicked Events (All-Time)"} user_id={userId} onEventSelected={onEventSelectedTotal}/>
                                                     <div style={{backgroundColor: "snow", borderRadius: "6px", border: "4px solid black"}}>{topClickedEventTotal && (
                                                         <>
                                                             <button style={{marginTop: "10px"}}   className={"btn btn-secondary"} onClick={() => setTopClickedEventTotal(null)}>Close</button>

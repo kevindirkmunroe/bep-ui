@@ -12,6 +12,7 @@ import {
 } from "recharts";
 import {api} from "../utils/api";
 import {EventDetail} from "./dashboard/events/eventDetailTypes.interface";
+import {EventClicksSummaryChart} from "./EventClicksSummaryChart";
 
 interface EventClick {
     event_id: string;
@@ -29,6 +30,12 @@ interface EventClicksChartProps {
 
 interface ChartRow extends EventClick {
     label: string;
+}
+
+interface ChartSummary {
+  averageClicksTopTen: number;
+  averageClicksAll: number;
+  medianClicksAll: number;
 }
 
 const formatEventDate = (date: string): string => {
@@ -78,8 +85,8 @@ export default function EventClicksChart({
                 : `${API_URL}/admin/analytics/event-clicks`;
             endpoint = endpoint + (timeWindow? "?window=30" : "");
 
-            try {
 
+            try {
                 const response = await api.get(endpoint, {
                     signal: controller.signal
                 });
@@ -138,10 +145,10 @@ export default function EventClicksChart({
         return <p>No event clicks recorded yet.</p>;
     }
 
+
     return (
         <div style={{ width: "100%" }}>
             <strong>{title}</strong>
-
             <ResponsiveContainer
                 width="100%"
                 height={Math.max(280, data.length * 52 + 60)}

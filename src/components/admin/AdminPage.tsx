@@ -14,6 +14,7 @@ import PlatformClicksChart from "../PlatformClicksChart";
 import EventClicksChart from "../EventClicksChart";
 import EngagementAnalyticsChart from "../EngagementAnalyticsChart";
 import CalendarAnalytics from "../CalendarAnalytics";
+import {EventClicksSummaryChart} from "../EventClicksSummaryChart";
 
 interface InviteRequest {
     request_id: number;
@@ -152,11 +153,11 @@ export default function AdminPage() {
                                 <PlatformClicksChart title={"Clicks By Platform (All Time)"}/>
                             </div>
                             <h3 style={{backgroundColor: "#E5E5E5"}}>Event Performance</h3>
-                            <strong>Top 10 Events (Last 30 Days)</strong>
-                            <EventClicksChart title={""} timeWindow={"30 days"} />
+                            <EventClicksSummaryChart title={"30-Day Summary"} timeWindow={"30 days"}/>
+                            <EventClicksChart title={"Top 10 Events (Last 30 Days)"} timeWindow={"30 days"} />
 
-                            <strong>Top 10 Events (All Time)</strong>
-                            <EventClicksChart/>
+                            <EventClicksSummaryChart title={"All-Time Summary"} />
+                            <EventClicksChart title={"Top 10 Events (All Time)"}/>
 
                         </TabPanel>
                         <TabPanel value="3" tabIndex={0}>
