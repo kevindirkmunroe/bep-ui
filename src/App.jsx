@@ -17,7 +17,7 @@ import AdminPage from "./components/admin/AdminPage.js";
 import PaymentSuccessPage from "./components/dashboard/events/payments/PaymentSuccessPage.js";
 import PaymentCancelledPage from "./components/dashboard/events/payments/PaymentCancelledPage.js";
 import HistoryView from "./components/HistoryView.tsx";
-import EventDetailView from "./components/dashboard/EventDetailView.js";
+import MetricsView from "./components/MetricsView.tsx";
 import {EventCrossReferenceWindow} from "./components/dashboard/events/platforms/EventCrossReferenceWindow.js";
 import {PlatformControlPanel} from "./components/dashboard/events/platforms/PlatformControlPanel.js";
 import Favorites from "./components/Favorites.js";
@@ -136,6 +136,16 @@ export default function App() {
                   element={
                       <ProtectedRoute>
                           <HistoryView />
+                      </ProtectedRoute>
+                  }
+              />
+
+              {/* MetricsTab */}
+              <Route
+                  path="/dashboard/:userId/metrics"
+                  element={
+                      <ProtectedRoute>
+                          <MetricsView />
                       </ProtectedRoute>
                   }
               />

@@ -29,6 +29,14 @@ export default function DashboardTabs() {
                 <span className="dashboard-tab-label" style={{fontSize: "15px"}}>History</span>
             </NavLink>
             <NavLink
+                to={`/dashboard/${userId}/metrics`}
+                className="dashboard-tab"
+            >
+                <img alt={"wtf"} style={{fontSize: "15px", width: "20px", height: "20px"}}
+                     src={"/icons8-progress-64-black.png"}/><br/>
+                <span className="dashboard-tab-label" style={{fontSize: "15px"}}>Metrics</span>
+            </NavLink>
+            <NavLink
                 to={`/dashboard/${userId}/favorites`}
                 className="dashboard-tab"
             >

@@ -7,46 +7,28 @@ import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 
 import ImageCarousel from "./ImageCarousel";
-import {useNavigate, useParams} from "react-router-dom";
+import {useParams} from "react-router-dom";
 import {EventDetail} from "./dashboard/events/eventDetailTypes.interface";
 import {EventCompletionLog} from "./dashboard/events/EventCompletionLog";
 
 import "./historyView.css";
 import {api} from "../utils/api";
-import PlatformClicksChart from "./PlatformClicksChart";
-import EventClicksChart from "./EventClicksChart";
 import {getEventStatusFromPlatforms} from "./dashboard/events/EventStatus";
 import {isOlderThanToday} from "../utils/DateTime";
 import BulkImportHistory from "./BulkImportHistory";
 import DashboardTabs from "./DashboardTabs";
-import {EventColors} from "./dashboard/EventColors";
-import {EventClicksSummaryChart} from "./EventClicksSummaryChart";
+import {getEventColor} from "./dashboard/EventState";
 
-const getEventColor = (event: EventDetail) => {
+const getHistoricalEventColor = (event: EventDetail) => {
     const status = getEventStatusFromPlatforms(event);
     const isExpired = isOlderThanToday(event.start_datetime);
 
-    let color = "lightyellow";
-    if(status === "submitted" || status === "in_progress"){
-        if(isExpired){
-            color = EventColors.PUBLISHED_EXPIRED;
-        }else{
-            color =  EventColors.PUBLISHED;
-        }
-    }else{
-        if(isExpired && event.is_locked){
-            color =  EventColors.ACTIVE_EXPIRED;
-        }else if(event.is_locked){
-            color =  EventColors.ACTIVE;
-        }else{
-            color = EventColors.NEW_INACTIVE_EXPIRED;
-        }
-    }
+    const color = getEventColor(event, status, isExpired);
+
     return `10px solid ${color}`;
 }
 
 export default function HistoryView() {
-    const navigate = useNavigate();
     const { userId } = useParams<{ userId: string }>();
 
 
@@ -79,18 +61,6 @@ export default function HistoryView() {
         }catch(err){
             console.log(`[HistoryView] error getting event:  ${err}`);
         }
-    }
-
-    const [topClickedEvent, setTopClickedEvent] = useState<EventDetail | null>(null);
-    const [topClickedEventTotal, setTopClickedEventTotal] = useState<EventDetail | null>(null);
-
-    const onEventSelected = async (eventId: string) => {
-        const result = await getEvent(eventId);
-        setTopClickedEvent(result);
-    }
-    const onEventSelectedTotal = async (eventId: string) => {
-        const result = await getEvent(eventId);
-        setTopClickedEventTotal(result);
     }
 
     useEffect(() => {
@@ -172,8 +142,7 @@ export default function HistoryView() {
                                             sx={{borderBottom: 1, borderColor: 'divider'}}
                                         >
                                             <Tab label="🚀 Submitted / Published" value="1"/>
-                                            <Tab label="📈 Metrics" value="2"/>
-                                            <Tab label="📦 Bulk Actions" value="3"/>
+                                            <Tab label="📦 Bulk Actions" value="2"/>
                                         </TabList>
                                     <TabPanel value="1" tabIndex={0}>
                                         <div className="history-layout">
@@ -194,7 +163,7 @@ export default function HistoryView() {
                                                                         ? "selected"
                                                                         : "")
                                                                 }
-                                                                style={{borderLeft: getEventColor(event)}}
+                                                                style={{borderLeft: getHistoricalEventColor(event)}}
                                                                 onClick={() => setSelectedEvent(event)}
                                                             >
                                                                 <span className="history-event-title">
@@ -216,50 +185,7 @@ export default function HistoryView() {
                                             </div>
                                         </div>
                                     </TabPanel>
-                                    <TabPanel value="2" tabIndex={1}
-                                              sx={{
-                                                  flex: 1,
-                                                  minHeight: 0,
-                                                  display: "flex",
-                                                  flexDirection: "column",
-                                                  overflow: "auto",
-                                                  p: 0
-                                              }}>
-
-                                            <h4 style={{padding: "6px", backgroundColor: "#E5E5E5", alignItems: "left"}}>Event
-                                                Performance</h4>
-                                            <div style={{display: "flex", flexDirection: "column"}}>
-                                                <EventClicksSummaryChart title={"30-Day Summary"} user_id={userId} timeWindow={"30 days"}/>
-                                                <div style={{display: "flex", flexDirection: "row"}}>
-                                                    <EventClicksChart title={"Top 10 Clicked Events (Last 30 Days)"} user_id={userId} timeWindow={"30 days"} onEventSelected={onEventSelected}/>
-                                                    <div style={{backgroundColor: "snow", borderRadius: "6px", border: "4px solid black"}}>{topClickedEvent && (
-                                                        <>
-                                                            <button style={{marginTop: "10px"}}  className={"btn btn-secondary"} onClick={() => setTopClickedEvent(null)}>Close</button>
-                                                            <EventCompletionLog event={topClickedEvent} />
-                                                        </>
-                                                    )}</div>
-                                                </div>
-
-                                                <EventClicksSummaryChart title={"All-Time Summary"} user_id={userId}/>
-                                                <div style={{display: "flex", flexDirection: "row"}}>
-                                                    <EventClicksChart title={"Top 10 Clicked Events (All-Time)"} user_id={userId} onEventSelected={onEventSelectedTotal}/>
-                                                    <div style={{backgroundColor: "snow", borderRadius: "6px", border: "4px solid black"}}>{topClickedEventTotal && (
-                                                        <>
-                                                            <button style={{marginTop: "10px"}}   className={"btn btn-secondary"} onClick={() => setTopClickedEventTotal(null)}>Close</button>
-                                                            <EventCompletionLog event={topClickedEventTotal} />
-                                                        </>
-                                                    )}</div>
-                                                </div>
-                                            </div>
-
-                                            <h4 style={{backgroundColor: "#E5E5E5"}}>Platform Performance</h4>
-                                            <div style={{padding: "6px", display: "flex", flexDirection: "row"}}>
-                                                <PlatformClicksChart title={"Clicks By Platform (Last 30 Days)"} userId={userId}
-                                                                     window={30}/>
-                                                <PlatformClicksChart title={"Clicks By Platform (All Time)"} userId={userId}/>
-                                            </div>
-                                    </TabPanel>
-                                    <TabPanel value="3" tabIndex={2}>
+                                    <TabPanel value="2" tabIndex={1}>
                                         <BulkImportHistory userId={userId}/>
                                     </TabPanel>
                                     </Box>
