@@ -4,9 +4,9 @@ import {
     IndyBayPayload,
     SFStationPayload,
     VisitOaklandPayload,
-    SFWeeklyPayload,
+    EvvntPayload,
     CitySparkPayload,
-    PatchPayload
+    PatchPayload,
 } from "./payloadTypes.interface";
 
 export type PlatformPayload =
@@ -15,6 +15,6 @@ export type PlatformPayload =
     | FunCheapPayload
     | SFStationPayload
     | VisitOaklandPayload
-    | SFWeeklyPayload
+    | EvvntPayload
     | CitySparkPayload
     | PatchPayload

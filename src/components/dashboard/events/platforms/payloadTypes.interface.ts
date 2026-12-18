@@ -75,7 +75,7 @@ export interface IndyBayPayload extends BaseEventPayload, ContactPayload {
     region: string;
 }
 
-export interface SFWeeklyPayload extends BaseEventPayload, ContactPayload {
+export interface EvvntPayload extends BaseEventPayload, ContactPayload {
     event_type: string;
     location: string;
     region: string;

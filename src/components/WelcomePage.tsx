@@ -64,6 +64,7 @@ export function WelcomePage() {
                         <img style={{borderRadius: "5px", transform: "scale(0.6)", width: "200px", height: "64px"}} src={"/east-bay-magazine.png"}/>
                         <img style={{borderRadius: "5px",transform: "scale(0.6)"}} src={"/funcheapsf.jpg"}/>
                         <img style={{borderRadius: "5px",transform: "scale(0.6)", width: "200px", height: "64px"}} src={"/patch.png"}/>
+                        <img style={{borderRadius: "5px",transform: "scale(0.6)", width: "200px", height: "64px"}} src={"/diablo-magazine.png"}/>
                     </div>
                     <div style={{
                         display: "flex",

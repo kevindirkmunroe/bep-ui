@@ -1,6 +1,6 @@
 import {EventDetail} from "../eventDetailTypes.interface";
 
-export type Platform = "funcheapsf" | "visitoakland" | "sfstation" | "indybay" | "dothebay" |
+export type Platform = "funcheapsf" | "visitoakland" | "sfstation" | "indybay" | "dothebay" | "diablomagazine" |
                         "sfweekly" | "eastbaymagazine" | "eastbaytimes" | "patch" | "metrosiliconvalley"
 
 export type PlatformStatus =
@@ -28,6 +28,9 @@ export interface PlatformRowProps {
     extensionInstalled: boolean;
 }
 
+export const LOCAL_PLATFORMS: Platform[] = ["funcheapsf", "visitoakland", "sfstation", "indybay", "dothebay"];
+export const SYNDICATED_PLATFORMS: Platform[] = ["eastbaymagazine", "eastbaytimes", "metrosiliconvalley", "sfweekly", "diablomagazine"];
+
 export const PLATFORM_ICONS = {
     "funcheapsf": "/funcheapsf.jpg",
     "visitoakland": "/visit_oakland.jpg",
@@ -39,6 +42,7 @@ export const PLATFORM_ICONS = {
     "eastbaytimes": "/east-bay-times.png",
     "patch": "/patch.png",
     "metrosiliconvalley" : "/metro-silicon-valley.png",
+    "diablomagazine" : "/diablo-magazine.png",
     "airhorn_calendar": "/airhorn.events.png"
 }
 
@@ -53,7 +57,8 @@ export const PRINTABLE_PLATFORM = {
     "eastbaytimes": "East Bay Times",
     "patch": "Patch",
     "metrosiliconvalley": "Metro Silicon Valley",
+    "diablomagazine": "Diablo Magazine",
     "airhorn_calendar": "Airhorn Calendar (default)"
 }
 
-export const REQUIRED_AUTH_PLATFORMS: Platform[] = ["sfstation", "eastbaymagazine", "eastbaytimes", "patch", "metrosiliconvalley"]
+export const REQUIRED_AUTH_PLATFORMS: Platform[] = ["sfstation", "eastbaymagazine", "eastbaytimes", "patch", "metrosiliconvalley", "diablomagazine"]

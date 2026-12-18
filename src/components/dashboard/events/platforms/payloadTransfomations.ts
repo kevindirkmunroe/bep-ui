@@ -6,7 +6,7 @@ import {
     PatchPayload,
     PayloadTransformation,
     SFStationPayload,
-    SFWeeklyPayload,
+    EvvntPayload,
     VisitOaklandPayload,
 } from "./payloadTypes.interface";
 import {api} from "../../../../utils/api";
@@ -123,8 +123,7 @@ const dothebayTransformation: PayloadTransformation = async (event, platform) : 
     };
 }
 
-// TODO: SFWeekly is done by hand, these might as well be dummy values
-const sfweeklyTransformation: PayloadTransformation = async (event, platform) : Promise<SFWeeklyPayload> => {
+const evvntTransformation: PayloadTransformation = async (event, platform) : Promise<EvvntPayload> => {
     return {
         name: event.name,
         email: event.email,
@@ -180,7 +179,8 @@ export const PAYLOAD_TRANSFORMATIONS : PayloadTransformationMap = {
     sfstation: sfstationTransformation,
     visitoakland: visitOaklandTransformation,
     dothebay: dothebayTransformation,
-    sfweekly: sfweeklyTransformation,
+    sfweekly: evvntTransformation,
+    diablomagazine: evvntTransformation,
     eastbaymagazine: citySparkTransformation,
     eastbaytimes: citySparkTransformation,
     metrosiliconvalley: citySparkTransformation,

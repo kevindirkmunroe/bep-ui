@@ -7,6 +7,7 @@ const PLATFORM_URLS: Record<Platform, string> = {
     indybay: "https://www.indybay.org/calendar/event_add.php",
     dothebay: "https://dothebay.com/events/new",
     sfweekly: "https://www.sfweekly.com/local-events/",
+    diablomagazine: "https://www.diablomag.com/local-events/",
     eastbaymagazine: "https://hub.cityspark.com/Event/Submission/EastBayMagazine",
     eastbaytimes: "https://hub.cityspark.com/Event/Submission/EastBayTimes",
     patch: "https://patch.com/compose/event",

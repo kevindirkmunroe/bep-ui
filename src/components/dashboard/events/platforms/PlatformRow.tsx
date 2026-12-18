@@ -15,7 +15,7 @@ import {
     FunCheapPayload,
     IndyBayPayload, PatchPayload,
     SFStationPayload,
-    SFWeeklyPayload,
+    EvvntPayload,
     VisitOaklandPayload
 } from "./payloadTypes.interface";
 import {PAYLOAD_TRANSFORMATIONS} from "./payloadTransfomations";
@@ -27,7 +27,7 @@ type PlatformPayload =
     | DoTheBayPayload
     | VisitOaklandPayload
     | SFStationPayload
-    | SFWeeklyPayload
+    | EvvntPayload
     | CitySparkPayload
     | PatchPayload
     | IndyBayPayload;

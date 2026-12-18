@@ -21,6 +21,7 @@ const platformNames: Record<string, string> = {
     funcheapsf: "Funcheap SF",
     dothebay: "DoTheBay",
     sfweekly: "SF Weekly",
+    diablomagazine: "Diablo Magazine",
     sfstation: "SF Station",
     visitoakland: "Visit Oakland",
     indybay: "IndyBay",
