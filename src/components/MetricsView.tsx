@@ -144,7 +144,7 @@ export default function MetricsView() {
                                             sx={{borderBottom: 1, borderColor: 'divider'}}
                                         >
                                             <Tab label="📈 Events" value="1"/>
-                                            <Tab label="📈 Platforms" value="2"/>
+                                            <Tab label="📈 Calendars" value="2"/>
                                         </TabList>
                                             <TabPanel value="1" tabIndex={0}
                                                       sx={{
@@ -197,11 +197,11 @@ export default function MetricsView() {
                                                       }
                                                   }}>
 
-                                            <h4 style={{padding: "4px", backgroundColor: "#E5E5E5"}}>Platform Visits</h4>
+                                            <h4 style={{padding: "4px", backgroundColor: "#E5E5E5"}}>Calendar Visits</h4>
                                             <div style={{padding: "6px", display: "flex", flexDirection: "row"}}>
-                                                <PlatformClicksChart title={"Clicks By Platform (Last 30 Days)"} userId={userId}
+                                                <PlatformClicksChart title={"Clicks By Calendar (Last 30 Days)"} userId={userId}
                                                                      window={30}/>
-                                                <PlatformClicksChart title={"Clicks By Platform (All Time)"} userId={userId}/>
+                                                <PlatformClicksChart title={"Clicks By Calendar (All Time)"} userId={userId}/>
                                             </div>
                                         </TabPanel>
                                     </Box>

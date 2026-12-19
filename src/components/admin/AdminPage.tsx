@@ -147,7 +147,7 @@ export default function AdminPage() {
                                 </div>
                             </div>
 
-                            <h3 style={{backgroundColor: "#E5E5E5"}}>3rd-Party Platform Performance</h3>
+                            <h3 style={{backgroundColor: "#E5E5E5"}}>Event Platform Performance</h3>
                             <div style={{display: "flex", flexDirection: "row"}}>
                                 <PlatformClicksChart title={"Clicks By Platform (Last 30 Days)"} window={30}/>
                                 <PlatformClicksChart title={"Clicks By Platform (All Time)"}/>

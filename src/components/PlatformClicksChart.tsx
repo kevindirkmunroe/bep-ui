@@ -32,6 +32,9 @@ const platformNames: Record<string, string> = {
     airhorn_calendar: "⭐️Airhorn"
 };
 
+const LOCAL_PLATFORMS: string[] = ["funcheapsf", "dothebay", "sfweekly", "sfstation", "visitoakland", "airhorn_calendar", "indybay"];
+const SYNDICATED_PLATFORMS: string[] = ["diablomagazine", "eastbaymagazine", "eastbaytimes", "patch", "metrosiliconvalley"];
+
 interface PlatformClicksChartProps{
     title: string;
     userId?: string;
@@ -85,13 +88,41 @@ export default function PlatformClicksChart({title, userId, window} : PlatformCl
         return data.reduce((sum, item) => sum + item.click_count, 0 )
     }
 
+    const getLocalPlatformClicks = () => {
+        return data
+            .filter(item => LOCAL_PLATFORMS.includes(item.platform))
+            .reduce((sum, item) => sum + item.click_count, 0 )
+    }
+
+    const getSyndicatedPlatformClicks = () => {
+        return data
+            .filter(item => SYNDICATED_PLATFORMS.includes(item.platform))
+            .reduce((sum, item) => sum + item.click_count, 0 )
+    }
+
     return (
         <div className="platform-clicks-chart">
             <strong>{title}</strong>
             <div style={{display: "flex", flexDirection: "column", alignItems:"center", width: "100%"}}>
-                <div style={{width:"30%", padding: "4px", marginTop: "9px", marginBottom: "6px", backgroundColor: "#FFFFF0" , border: "1px solid black"}}>
-                    <div style={{padding:"4px"}}>Total:</div>
-                    <strong style={{fontSize:"40px"}}>{getTotalPlatformClicks()}</strong>
+                <div style={{width:"40%", padding: "4px", marginTop: "9px", marginBottom: "6px", backgroundColor: "#FFFFF0" , border: "1px solid black"}}>
+                    <div style={{display: "flex", padding: "4px", flexDirection: "row", justifyContent: "space-between"}}>
+                        <div style={{padding:"4px"}}>Total:</div>
+                        <strong style={{fontSize:"40px"}}>{getTotalPlatformClicks()}</strong>
+                    </div>
+                    <div style={{display: "flex", flexDirection: "row", justifyContent: "space-between"}}>
+                        <div style={{padding:"4px"}}>Local:</div>
+                        <div style={{display: "flex", flexDirection: "row"}}>
+                            <strong style={{fontSize:"20px"}}>{getLocalPlatformClicks()}&nbsp;/</strong>
+                            <i>&nbsp;{((getLocalPlatformClicks() / getTotalPlatformClicks()) * 100).toFixed(2)}%</i>
+                        </div>
+                    </div>
+                    <div style={{display: "flex", flexDirection: "row", justifyContent: "space-between"}}>
+                        <div style={{padding:"4px"}}>Syndicated:</div>
+                        <div style={{display: "flex", flexDirection: "row"}}>
+                            <strong style={{fontSize:"20px"}}>{getSyndicatedPlatformClicks()}&nbsp;/</strong>
+                            <i>&nbsp;{((getSyndicatedPlatformClicks() / getTotalPlatformClicks()) * 100).toFixed(2)}%</i>
+                        </div>
+                    </div>
                 </div>
             </div>
 
