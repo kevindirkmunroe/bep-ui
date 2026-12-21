@@ -6,6 +6,7 @@ import {encode} from "../../../utils/Tracking";
 import {api} from "../../../utils/api";
 import Modal from "../../Modal";
 import EventDetailView from "../EventDetailView";
+import {formatDateTime, formatDateTimeLocal} from "../../../utils/DateTime";
 
 interface EventCompletionLogProps {
     event: EventDetail;
@@ -56,6 +57,8 @@ export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogP
 
     const AUTO_PUBLISHED_PLATFORMS = ["indybay", "dothebay", "sfstation", "patch"];
 
+    const totalClicks = submittedPlatforms?.reduce((sum, item) => sum + item.click_count, 0);
+
     return (
         <div className="completion-log">
             { showEventDetailForm && (
@@ -76,7 +79,8 @@ export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogP
                     }}/>
                     <div style={{display: "flex", flexDirection: "column"}}>
                         <strong style={{fontSize: "18px", fontWeight: "600"}}><b>{event.title}</b></strong>
-                        <p style={{fontSize: "14px"}}>{event.event_id}</p>
+                        <p>{formatDateTime(event.start_datetime)}</p>
+                        <p style={{fontSize: "14px"}}>Event ID: {event.event_id}</p>
                     </div>
                     <div style={{flex: 1}}/>
                     <div style={{display: "flex", flexDirection: "row"}}>
@@ -106,7 +110,10 @@ export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogP
             </div>
 
             <div className="completion-divider"/>
-
+            <div style={{padding: "8px", marginBottom:"8px", justifyContent: "center", backgroundColor: "#FFFFF0" , border: "1px solid black", display:"flex", flexDirection: "row"}}>
+                <div style={{marginTop: "4px", padding:"4px"}}>Total Clicks:&nbsp;</div>
+                <strong style={{marginTop: "4px",padding:"4px", fontSize:"40px"}}>{totalClicks}</strong>
+            </div>
             <div className="table-container">
                 <table className="completion-table">
                     <thead>
