@@ -6,7 +6,7 @@ import {ImportEventbriteEventFormProps} from "./eventTypes.interface";
 import BaseDialog, {DialogState} from "../BaseDialog";
 
 import "./form.css";
-import {formatDateTimeLocal} from "../../utils/DateTime";
+import {formatDateTimeLocal, isOlderThanToday} from "../../utils/DateTime";
 import S3ImageUploader from "./S3ImageUploader";
 import {getZipFromAddress} from "./AddressUtils";
 
@@ -69,6 +69,14 @@ export default function ImportEventbriteEventForm({
                 type: "error",
                 title: "Import Eventbrite",
                 message: "Please Upload an Event Cover Image to Continue."
+            });
+            return;
+        }
+        if(isOlderThanToday(form.start_datetime)){
+            setDialog({
+                type: "error",
+                title: "Create/Edit Event",
+                message: `Please select a Start Date older than Today (${new Date().toISOString().split('T')[0]}) to Continue.`
             });
             return;
         }
