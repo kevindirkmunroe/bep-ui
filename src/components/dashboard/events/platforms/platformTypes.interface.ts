@@ -18,6 +18,7 @@ export interface PlatformData {
     published_url?: string;
     date_published?: string;
     tracking_code: number;
+    click_count?: number;
 }
 
 export interface PlatformRowProps {

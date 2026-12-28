@@ -1,4 +1,4 @@
-import {PLATFORM_ICONS, PRINTABLE_PLATFORM} from "./platforms/platformTypes.interface";
+import {PLATFORM_ICONS, PlatformData, PRINTABLE_PLATFORM} from "./platforms/platformTypes.interface";
 import {EventDetail} from "./eventDetailTypes.interface";
 import "./eventCompletionLog.css";
 import React, {useEffect, useState} from "react";
@@ -6,7 +6,7 @@ import {encode} from "../../../utils/Tracking";
 import {api} from "../../../utils/api";
 import Modal from "../../Modal";
 import EventDetailView from "../EventDetailView";
-import {formatDateTime, formatDateTimeLocal} from "../../../utils/DateTime";
+import {formatDateTime} from "../../../utils/DateTime";
 
 interface EventCompletionLogProps {
     event: EventDetail;
@@ -58,6 +58,12 @@ export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogP
     const AUTO_PUBLISHED_PLATFORMS = ["indybay", "dothebay", "sfstation", "patch"];
 
     const totalClicks = submittedPlatforms?.reduce((sum, item) => sum + item.click_count, 0);
+
+    const sortPlatformDataByClicks = (a: PlatformData, b: PlatformData) => {
+        const acc = a.click_count || 0;
+        const bcc = b.click_count || 0;
+        return bcc - acc;
+    }
 
     return (
         <div className="completion-log">
@@ -122,14 +128,14 @@ export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogP
                         <th>Date Completed</th>
                         <th>Delivery Status</th>
                         <th>Tracking Code</th>
-                        <th>Clicks</th>
+                        <th>⬆Clicks</th>
                         <th>Event URL ↗</th>
                     </tr>
                     </thead>
 
                     <tbody>
                     {submittedPlatforms?.length === 0 && (<tr><td style={{textAlign: "center"}} colSpan={6}>No Data</td></tr>)}
-                    {submittedPlatforms?.sort((a, b) => a.platform.localeCompare(b.platform)).map(p => (
+                    {submittedPlatforms?.sort((a, b) => sortPlatformDataByClicks(a, b)).map(p => (
                         <tr key={p.platform}>
                             <td style={{minWidth: "200px"}}>
                                 <div className="completion-platform">
