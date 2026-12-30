@@ -120,7 +120,7 @@ export default function AdminPage() {
 
     return (
         <div style={{textAlign: "left", minHeight: "1000px", backgroundColor: "#FEF2F2"}}>
-
+            <p style={{padding: "8px", paddingTop: "20px", paddingLeft: "14px", color: "#D2492C", fontSize: "40px", fontWeight: "bold", marginBottom: "12px"}}>Admin Dashboard</p>
             <Box sx={{ width: '100%', typography: 'body1' }}>
                 <TabContext value={tabValue}>
                     <TabList
@@ -128,10 +128,10 @@ export default function AdminPage() {
                         aria-label="lab tabs"
                         sx={{ borderBottom: 1, borderColor: 'divider' }}
                     >
-                        <Tab label={`📦 $PRO Order$ (${visibleOrders.length})`} value="1" style={{border: "6px white solid", borderRadius: "12px", fontSize: "18px", color: "black", fontWeight: "bold"}} />
-                        <Tab label="📈 Metrics" value="2" style={{border: "6px white solid", borderRadius: "12px", fontSize: "18px", color: "black", fontWeight: "bold"}} />
-                        <Tab label="✉️ Invite Requests" value="3" style={{border: "6px white solid", borderRadius: "12px", fontSize: "18px", color: "black", fontWeight: "bold"}}/>
-                        <Tab label="📅 User Events" value="4" style={{border: "6px white solid", borderRadius: "12px", fontSize: "18px", color: "black", fontWeight: "bold"}}/>
+                        <Tab label={`📦 $PRO Order$ (${visibleOrders.length})`} value="1" style={{margin: "6px",border: "4px darkgray solid", borderRadius: "12px", fontSize: "18px", color: "black", fontWeight: "bold"}} />
+                        <Tab label="📈 Metrics" value="2" style={{margin: "6px", border: "4px darkgray solid", borderRadius: "12px", fontSize: "18px", color: "black", fontWeight: "bold"}} />
+                        <Tab label="✉️ Invite Requests" value="3" style={{margin: "6px",border: "4px darkgray solid", borderRadius: "12px", fontSize: "18px", color: "black", fontWeight: "bold"}}/>
+                        <Tab label="📅 User Events" value="4" style={{margin: "6px",border: "4px darkgray solid", borderRadius: "12px", fontSize: "18px", color: "black", fontWeight: "bold"}}/>
                     </TabList>
                     <Box sx={{
                         display: "flex",
@@ -156,8 +156,18 @@ export default function AdminPage() {
                                 <p>No pending Orders to fulfill.</p>
                             )}
                         </TabPanel>
-                        <TabPanel value="2" tabIndex={0} >
-                            <div style={{display: "flex", flexDirection:"row", justifyContent: "space-evenly"}}>
+                        <TabPanel
+                            value="2"
+                            sx={{
+                                minHeight: 0,
+                                overflow: "auto",
+                                p: 0,
+                                "&[hidden]": {
+                                    display: "none"
+                                }
+                            }}
+                        >
+                            <div style={{display: "flex", flexDirection:"row", justifyContent: "space-evenly", overflowY: "auto"}}>
                                 <div>
                                     <h3 style={{backgroundColor: "#E5E5E5"}}><code>go.airhorn.events</code> Daily Clicks</h3>
                                     <EngagementAnalyticsChart/>
