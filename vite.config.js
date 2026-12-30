@@ -22,6 +22,13 @@ export default defineConfig({
   define: {
     // Expose the port to your client-side code
     __APP_PORT__: 4150
-  }
+  },
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: ['./tests/setup.ts'],
+    css: true,
+    include: ['tests/**/*.{test,spec}.{js,jsx,ts,tsx}'],
+  },
 })
 

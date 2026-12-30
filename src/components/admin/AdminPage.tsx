@@ -15,6 +15,8 @@ import EventClicksChart from "../EventClicksChart";
 import EngagementAnalyticsChart from "../EngagementAnalyticsChart";
 import CalendarAnalytics from "../CalendarAnalytics";
 import {EventClicksSummaryChart} from "../EventClicksSummaryChart";
+import {UserData} from "../../UserContext";
+import UserEventsViewer from "./UserEventsViewer";
 
 interface InviteRequest {
     request_id: number;
@@ -40,12 +42,22 @@ export interface ProOrder {
     platforms: PlatformData[];
 }
 
+interface User {
+    user_id: string;
+    first_name: string;
+    last_name:  string;
+    company: string;
+    email: string;
+    username: string;
+}
+
 export default function AdminPage() {
 
     const [inviteRequests, setInviteRequests] = useState<InviteRequest[]>([]);
     const [proOrders, setProOrders] = useState<ProOrder[]>([]);
     const [unfulfilledOnly, setUnfulfilledOnly] = useState(true);
     const [ tabValue, setTabValue] = React.useState('1');
+    const [users, setUsers] = useState<[User]>([]);
 
     const handleChange = (event: React.SyntheticEvent, newValue: string) => {
         setTabValue(newValue);
@@ -53,6 +65,13 @@ export default function AdminPage() {
     const visibleOrders = unfulfilledOnly
         ? proOrders.filter(order => !order.order_fulfilled_at)
         : proOrders;
+
+    const loadUserData = async () => {
+        const { data } = await api.get<User[]>(
+            `/users/all`
+        );
+        setUsers(data);
+    }
 
     const loadInviteRequests = async () => {
         const { data } = await api.get<InviteRequest[]>(
@@ -75,6 +94,7 @@ export default function AdminPage() {
     useEffect(() => {
         loadInviteRequests();
         loadProOrders();
+        loadUserData();
     }, []);
 
     const updateOrders = async () => {
@@ -108,9 +128,10 @@ export default function AdminPage() {
                         aria-label="lab tabs"
                         sx={{ borderBottom: 1, borderColor: 'divider' }}
                     >
-                        <Tab label={`/📦 $PRO Order$ (${visibleOrders.length})`} value="1" style={{fontSize: "18px", color: "black", fontWeight: "bold"}} />
-                        <Tab label="/📈 Metrics" value="2" style={{fontSize: "18px", color: "black", fontWeight: "bold"}} />
-                        <Tab label="/✉️ Invite Requests" value="3" style={{fontSize: "18px", color: "black", fontWeight: "bold"}}/>
+                        <Tab label={`📦 $PRO Order$ (${visibleOrders.length})`} value="1" style={{border: "6px white solid", borderRadius: "12px", fontSize: "18px", color: "black", fontWeight: "bold"}} />
+                        <Tab label="📈 Metrics" value="2" style={{border: "6px white solid", borderRadius: "12px", fontSize: "18px", color: "black", fontWeight: "bold"}} />
+                        <Tab label="✉️ Invite Requests" value="3" style={{border: "6px white solid", borderRadius: "12px", fontSize: "18px", color: "black", fontWeight: "bold"}}/>
+                        <Tab label="📅 User Events" value="4" style={{border: "6px white solid", borderRadius: "12px", fontSize: "18px", color: "black", fontWeight: "bold"}}/>
                     </TabList>
                     <Box sx={{
                         display: "flex",
@@ -118,7 +139,7 @@ export default function AdminPage() {
                         flex: 1,
                         minHeight: 0,
                         height: "800px",
-                        overflow: "auto"
+                        overflow: "hidden"
                     }}>
                         <TabPanel value="1" tabIndex={0}>
                             <button
@@ -208,6 +229,22 @@ export default function AdminPage() {
                             ))}
                             </tbody>
                         </table>
+                    </TabPanel>
+                        <TabPanel
+                            value="4"
+                            sx={{
+                                display: "flex",
+                                flexDirection: "column",
+                                flex: 1,
+                                minHeight: 0,
+                                overflow: "hidden",
+                                p: 0,
+                                "&[hidden]": {
+                                    display: "none"
+                                }
+                            }}
+                        >
+                        <UserEventsViewer />
                     </TabPanel>
                     </Box>
                 </TabContext>

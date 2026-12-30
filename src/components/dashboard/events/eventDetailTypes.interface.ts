@@ -28,6 +28,15 @@ export interface EventDetail {
     hidden_from_calendar: boolean;
 }
 
+export interface User {
+    user_id: string;
+    first_name: string;
+    last_name:  string;
+    company: string;
+    email: string;
+    username: string;
+}
+
 export interface FacebookEventDetail extends Omit<EventDetail, 'event_id' | 'platforms' | 'date_fields'> {
     facebookEventURL: string;
 }

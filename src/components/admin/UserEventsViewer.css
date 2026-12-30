@@ -1,0 +1,64 @@
+.user-events-viewer {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    gap: 12px;
+}
+
+.uev-columns {
+    display: grid;
+    grid-template-columns: 240px 320px minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.uev-users,
+.uev-events {
+    border-right: 1px solid #ddd;
+}
+
+.uev-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    padding: 12px;
+    gap: 12px;
+    overflow: hidden;
+}
+
+.uev-panel-header {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+.uev-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.uev-panel .MuiListItemButton-root {
+    border-radius: 6px;
+    margin-bottom: 4px;
+}
+
+.uev-panel .MuiListItemButton-root.Mui-selected {
+    background-color: #d05c25;
+    color: white;
+}
+
+.uev-panel .MuiListItemButton-root.Mui-selected:hover {
+    background-color: #b94f1e;
+}
+
+.uev-panel .Mui-selected .MuiListItemText-secondary {
+    color: rgba(255, 255, 255, 0.8);
+}
