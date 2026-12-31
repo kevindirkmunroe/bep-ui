@@ -32,6 +32,16 @@ type PlatformPayload =
     | PatchPayload
     | IndyBayPayload;
 
+
+export const PRINTABLE_STATUS = {
+    "not_started" : "Not Started",
+    "in_progress" : "Incomplete",
+    "submitted" : "Submitted",
+    "published" : "Published",
+    "skipped" : "Skipped",
+    "error" : "Error"
+}
+
 function buildDateFields(startDatetime: string) : DateFields {
     const normalized = startDatetime.replace("T", " ").slice(0, 19);
     const [datePart, timePart] = normalized.split(" ");
@@ -226,15 +236,6 @@ export function PlatformRow({ event, platformData, updatePlatformStatus, reload,
         }else{
             return("✅")
         }
-    }
-
-    const PRINTABLE_STATUS = {
-        "not_started" : "Not Started",
-        "in_progress" : "Incomplete",
-        "submitted" : "Submitted",
-        "published" : "Published",
-        "skipped" : "Skipped",
-        "error" : "Error"
     }
 
 

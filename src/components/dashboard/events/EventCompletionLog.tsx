@@ -7,6 +7,8 @@ import {api} from "../../../utils/api";
 import Modal from "../../Modal";
 import EventDetailView from "../EventDetailView";
 import {formatDateTime} from "../../../utils/DateTime";
+import { generateEventReport } from
+        "../../../utils/generateEventReport";
 
 interface EventCompletionLogProps {
     event: EventDetail;
@@ -27,7 +29,27 @@ export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogP
             console.error(`[EventCompletionLog] Error loading event stats: ${error}`);
         }
     };
+    const [downloadingReport, setDownloadingReport] = useState(false);
+    const handleDownloadReport = async () => {
 
+        if (!submittedEvent || downloadingReport) return;
+
+        setDownloadingReport(true);
+
+        try {
+            await generateEventReport({
+                ...event,
+                platforms: submittedEvent.platforms
+            });
+        } catch (error) {
+            console.error(
+                "[EventCompletionLog] Error generating report:",
+                error
+            );
+        } finally {
+            setDownloadingReport(false);
+        }
+    };
     const [submittedEvents, setSubmittedEvents] = useState<EventDetail| null>(null)
     useEffect(() => {
         if (!event) return;
@@ -111,6 +133,21 @@ export function EventCompletionLog({ event, handleRefresh }: EventCompletionLogP
                                 </button>
                             )
                         }
+                        <button
+                            className="btn btn-secondary"
+                            style={{ margin: "8px" }}
+                            disabled={!submittedEvent || downloadingReport}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                handleDownloadReport();
+                            }}
+                        >
+                            <span style={{ fontSize: "20px" }}><img src={'/google-sheets.png'} style={{ height: "22px"}}/></span>
+
+                            {downloadingReport
+                                ? "Generating..."
+                                : "Download Report"}
+                        </button>
                     </div>
                 </div>
             </div>

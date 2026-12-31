@@ -120,7 +120,7 @@ export default function AdminPage() {
 
     return (
         <div style={{textAlign: "left", minHeight: "1000px", backgroundColor: "#FEF2F2"}}>
-            <p style={{padding: "8px", paddingTop: "20px", paddingLeft: "14px", color: "#D2492C", fontSize: "40px", fontWeight: "bold", marginBottom: "12px"}}>Admin Dashboard</p>
+            <p style={{padding: "8px", paddingTop: "20px", paddingLeft: "14px", color: "#D2492C", fontSize: "40px", fontWeight: "bold", marginBottom: "12px"}}><b style={{color:"black"}}>Admin</b> Dashboard</p>
             <Box sx={{ width: '100%', typography: 'body1' }}>
                 <TabContext value={tabValue}>
                     <TabList
