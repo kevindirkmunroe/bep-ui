@@ -6,19 +6,106 @@ const BRAND_COLOR = "FFD05C25";
 const LIGHT_GRAY = "FFF2F2F2";
 const WHITE = "FFFFFFFF";
 
-const PLATFORM_NAMES: Record<Platform, string> = {
-    funcheapsf: "Funcheap SF",
-    visitoakland: "Visit Oakland",
-    sfstation: "SF Station",
-    indybay: "Indybay",
-    dothebay: "Do The Bay",
-    diablomagazine: "Diablo Magazine",
-    sfweekly: "SF Weekly",
-    eastbaymagazine: "East Bay Magazine",
-    eastbaytimes: "East Bay Times",
-    patch: "Patch",
-    metrosiliconvalley: "Metro Silicon Valley"
-};
+async function embedEventImage(
+    workbook: ExcelJS.Workbook,
+    worksheet: ExcelJS.Worksheet,
+    imageUrl?: string
+): Promise<void> {
+    
+    if (!imageUrl) {
+        console.warn("[EventReport] No image URL provided");
+        return;
+    }
+
+    let objectUrl: string | undefined;
+
+    try {
+        const response = await fetch(imageUrl, {
+            cache: "no-store",
+            signal: AbortSignal.timeout(10000)
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                `Image request failed: ${response.status}`
+            );
+        }
+
+        const blob = await response.blob();
+
+        objectUrl = URL.createObjectURL(blob);
+
+        const image = new Image();
+        image.src = objectUrl;
+
+        await image.decode();
+
+        // Maximum dimensions within the report
+        const maxWidth = 320;
+        const maxHeight = 360;
+
+        // Preserve aspect ratio without upscaling
+        const scale = Math.min(
+            maxWidth / image.naturalWidth,
+            maxHeight / image.naturalHeight,
+            1
+        );
+
+        const width = Math.max(
+            1, Math.round(image.naturalWidth * scale)
+        );
+
+        const height = Math.max(
+            1, Math.round(image.naturalHeight * scale)
+        );
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext("2d");
+
+        if (!ctx) {
+            throw new Error("Unable to create canvas context");
+        }
+
+        // White background for transparent images
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.drawImage(image, 0, 0, width, height);
+
+        const base64 = canvas.toDataURL(
+            "image/jpeg",
+            0.9
+        );
+
+        const imageId = workbook.addImage({
+            base64,
+            extension: "jpeg"
+        });
+
+        worksheet.addImage(imageId, {
+            tl: { col: 3, row: 2 },
+            ext: { width, height },
+            editAs: "oneCell"
+        });
+
+    } catch (error) {
+
+        console.warn(
+            "[EventReport] Unable to embed event image:",
+            error
+        );
+
+    } finally {
+
+        if (objectUrl) {
+            URL.revokeObjectURL(objectUrl);
+        }
+    }
+}
 
 export async function generateEventReport(
     event: EventDetail
@@ -70,11 +157,13 @@ export async function generateEventReport(
     );
 
     summary.columns = [
-        { width: 32 },
-        { width: 65 }
+        { width: 40 },  // A: Metric labels
+        { width: 48 },  // B: Metric values
+        { width: 3 },   // C: Spacer
+        { width: 48 }   // D: Event image
     ];
 
-    summary.mergeCells("A1:B1");
+    summary.mergeCells("A1:D1");
 
     const titleCell = summary.getCell("A1");
 
@@ -164,7 +253,7 @@ export async function generateEventReport(
     summary.getRow(9).height = 38;
 
     summary.addRow([]);
-    summary.mergeCells("A18:B18");
+    summary.mergeCells("A18:D18");
 
     summary.getCell("A18").value =
         "Tracked clicks represent recorded link interactions, " +
@@ -286,6 +375,12 @@ export async function generateEventReport(
         from: "A1",
         to: `F${platforms.length + 1}`
     };
+
+    await embedEventImage(
+        workbook,
+        summary,
+        event.image
+    );
 
     // ==========================================
     // DOWNLOAD
